@@ -18,6 +18,9 @@ def parse_draw(text, draw_size):
         if not 1 <= position <= draw_size:
             continue
         rest = match.group(2).strip()
+        # Exclude tournament date/prize/header lines that happen to start with a draw-sized number.
+        if re.search(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b|\b20\d{2}\b|\bUSD\b|\$\s*[\d,]", rest, re.I):
+            continue
         if not rest:
             continue
 
@@ -30,7 +33,7 @@ def parse_draw(text, draw_size):
             entry = tokens.pop(0)
 
         remainder = " ".join(tokens).strip()
-        if re.match(r"^(Bye)\b", remainder, re.I):
+        if re.match(r"^Bye\b", remainder, re.I):
             rows.append({"position": position, "name": "Bye", "seed": seed,
                          "country": None, "entry": entry, "kind": "bye"})
             continue
@@ -39,13 +42,9 @@ def parse_draw(text, draw_size):
                          "country": None, "entry": entry, "kind": "qualifier"})
             continue
 
-        # The country code follows the player's name in the official draw.
-        # Some PDF lines append the opponent's abbreviated name immediately after it.
         country_match = re.search(r"\s+([A-Z]{3})(?=[A-Z.]|\s|$)", remainder)
         country = country_match.group(1) if country_match else None
         name_part = remainder[:country_match.start()].strip() if country_match else remainder
-        # A few lines have no country code; their player name ends at the first
-        # large spacing gap in the original line.
         if not country_match:
             raw_after_position = re.sub(r"^\s*\d{1,2}\s+", "", line)
             raw_after_position = re.sub(r"^(?:(?:\d+)\s+)?(?:(?:WC|NG|Q)\s*)?", "", raw_after_position)
@@ -56,7 +55,6 @@ def parse_draw(text, draw_size):
         rows.append({"position": position, "name": name_part.title(),
                      "seed": seed, "country": country, "entry": entry, "kind": "player"})
 
-    # Keep one entry per position, preferring the first line encountered.
     unique = {}
     for row in rows:
         unique.setdefault(row["position"], row)
