@@ -8,57 +8,72 @@ PDF = ROOT / "official-draws"
 OUT = ROOT / "main-draws.json"
 
 
-def parse_atp(text):
+def parse_draw(text, draw_size):
     rows = []
     for line in text.splitlines():
-        simple = re.match(r"^\s*(\d+)\s+(Bye|Qualifer|Qualifier)\s*$", line, re.I)
-        if simple:
-            kind = "bye" if simple.group(2).lower() == "bye" else "qualifier"
-            rows.append({"position": int(simple.group(1)), "name": "Bye" if kind == "bye" else "Qualifier",
-                         "seed": None, "country": None, "entry": None, "kind": kind})
+        match = re.match(r"^\s*(\d{1,2})\s+(.*)$", line)
+        if not match:
             continue
-        m = re.match(r"^\s*(\d+)\s+(?:(\d+)\s+)?(?:(WC|NG|Q)\s+)?(.+?)(?:\s{2,}([A-Z]{3}))\s*$", line)
-        if not m:
+        position = int(match.group(1))
+        if not 1 <= position <= draw_size:
             continue
-        pos, seed, flag, raw, country = m.groups()
-        raw = raw.strip()
-        rows.append({"position": int(pos), "name": " ".join(x.capitalize() for x in raw.split()),
-                     "seed": int(seed) if seed else None, "country": country,
-                     "entry": flag, "kind": "player"})
-    return rows
+        rest = match.group(2).strip()
+        if not rest:
+            continue
 
+        seed = None
+        entry = None
+        tokens = rest.split()
+        if tokens and tokens[0].isdigit():
+            seed = int(tokens.pop(0))
+        if tokens and tokens[0] in {"WC", "NG", "Q"}:
+            entry = tokens.pop(0)
 
-def parse_wta(text):
-    rows = []
-    for line in text.splitlines():
-        simple = re.match(r"^\s*(\d+)\s+(?:(Q|WC)\s+)?(Bye|Qualifer|Qualifier)\s*$", line, re.I)
-        if simple:
-            pos, flag, raw = simple.groups()
-            kind = "bye" if raw.lower() == "bye" else "qualifier"
-            rows.append({"position": int(pos), "name": "Bye" if kind == "bye" else "Qualifier",
-                         "seed": None, "country": None, "entry": flag, "kind": kind})
+        remainder = " ".join(tokens).strip()
+        if re.match(r"^(Bye)\b", remainder, re.I):
+            rows.append({"position": position, "name": "Bye", "seed": seed,
+                         "country": None, "entry": entry, "kind": "bye"})
             continue
-        m = re.match(r"^\s*(\d+)\s+(?:(\d+)\s+)?(Q|WC)?\s*([A-Z][A-Z .\-']+?)\s{2,}([A-Z]{3})(?:\s|$)", line)
-        if not m:
+        if re.match(r"^(Qualifer|Qualifier)\b", remainder, re.I):
+            rows.append({"position": position, "name": "Qualifier", "seed": seed,
+                         "country": None, "entry": entry, "kind": "qualifier"})
             continue
-        pos, seed, flag, raw, country = m.groups()
-        rows.append({"position": int(pos), "name": " ".join(x.capitalize() for x in raw.strip().split()),
-                     "seed": int(seed) if seed else None, "country": country,
-                     "entry": flag, "kind": "player"})
-    return rows
+
+        # The country code follows the player's name in the official draw.
+        # Some PDF lines append the opponent's abbreviated name immediately after it.
+        country_match = re.search(r"\s+([A-Z]{3})(?=[A-Z.]|\s|$)", remainder)
+        country = country_match.group(1) if country_match else None
+        name_part = remainder[:country_match.start()].strip() if country_match else remainder
+        # A few lines have no country code; their player name ends at the first
+        # large spacing gap in the original line.
+        if not country_match:
+            raw_after_position = re.sub(r"^\s*\d{1,2}\s+", "", line)
+            raw_after_position = re.sub(r"^(?:(?:\d+)\s+)?(?:(?:WC|NG|Q)\s*)?", "", raw_after_position)
+            name_part = re.split(r"\s{2,}", raw_after_position.strip())[0].strip()
+        name_part = re.sub(r"\s+", " ", name_part)
+        if not name_part or not re.search(r"[A-Za-z]", name_part):
+            continue
+        rows.append({"position": position, "name": name_part.title(),
+                     "seed": seed, "country": country, "entry": entry, "kind": "player"})
+
+    # Keep one entry per position, preferring the first line encountered.
+    unique = {}
+    for row in rows:
+        unique.setdefault(row["position"], row)
+    return [unique[pos] for pos in sorted(unique)]
 
 
 items = []
-for tour, slug, parser, draw_size in [
-    ("ATP", "atp", parse_atp, 32),
-    ("WTA", "wta", parse_wta, 64),
-]:
+for tour, slug, draw_size in [("ATP", "atp", 32), ("WTA", "wta", 64)]:
     path = PDF / f"brisbane-{slug}-2027.pdf"
     if not path.exists():
         continue
     with fitz.open(path) as doc:
         source_text = "\n".join(page.get_text("text", sort=True) for page in doc)
-    players = parser(source_text)
+    players = parse_draw(source_text, draw_size)
+    missing = sorted(set(range(1, draw_size + 1)) - {p["position"] for p in players})
+    if missing:
+        raise SystemExit(f"{tour}: faltan posiciones del cuadro: {missing}")
     items.append({
         "id": f"brisbane-{slug}-2027",
         "tour": tour,
