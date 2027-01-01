@@ -38,7 +38,7 @@ def parse_draw(text, draw_size):
         if re.match(r"^(Qualifer|Qualifier)\b", remainder, re.I):
             rows.append({"position": position, "name": "Qualifier", "seed": seed, "country": None, "entry": entry, "kind": "qualifier"})
             continue
-        country_match = re.search(r"\s+([A-Z]{3})(?=[A-Z.]|\s|$)", remainder)
+        country_match = re.search(r"\s+([A-Z]{3})(?=\s|$|[A-Z]\.)", remainder)
         country = country_match.group(1) if country_match else None
         name_part = remainder[:country_match.start()].strip() if country_match else remainder
         if not country_match:
