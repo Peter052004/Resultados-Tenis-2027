@@ -1,6 +1,6 @@
 {
   "season": 2027,
-  "generated_at": "2027-01-01T18:37:32.748089+00:00",
+  "generated_at": "2027-01-01T18:42:26.556230+00:00",
   "tournaments": [
     {
       "id": "brisbane-atp-2027",
@@ -188,11 +188,15 @@
         },
         {
           "position": 23,
-          "name": "Tirante, Thiago Agu…",
+          "name": "Tirante, Thiago Agustin",
           "seed": null,
           "country": "ARG",
           "entry": null,
-          "kind": "player"
+          "kind": "player",
+          "correction": {
+            "source": "https://www.tennis.com.au/brisbane-international/news/2026/12/brisbane-international-2027-full-field-announced",
+            "reason": "El PDF oficial trunca el segundo nombre con puntos suspensivos; la ficha oficial del torneo publica el nombre completo y nacionalidad."
+          }
         },
         {
           "position": 24,
@@ -266,6 +270,9 @@
           "entry": null,
           "kind": "player"
         }
+      ],
+      "quality_warnings": [
+        "País no indicado en el PDF oficial: posición 32 (Medvedev, Daniil)"
       ],
       "first_round_matches": [
         {
@@ -870,6 +877,14 @@
           "entry": null,
           "kind": "player"
         }
+      ],
+      "quality_warnings": [
+        "País no indicado en el PDF oficial: posición 8 (Kalinskaya, Anna)",
+        "País no indicado en el PDF oficial: posición 12 (Samsonova, Liudmila)",
+        "País no indicado en el PDF oficial: posición 13 (Alexandrova, Ekaterina)",
+        "País no indicado en el PDF oficial: posición 17 (Sabalenka, Aryna)",
+        "País no indicado en el PDF oficial: posición 32 (Shnaider, Diana)",
+        "País no indicado en el PDF oficial: posición 64 (Andreeva, Mirra)"
       ],
       "first_round_matches": [
         {
