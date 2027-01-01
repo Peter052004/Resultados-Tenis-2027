@@ -1,0 +1,597 @@
+{
+  "season": 2027,
+  "tournaments": [
+    {
+      "id": "brisbane-atp-2027",
+      "tour": "ATP",
+      "tournament": "Brisbane International",
+      "draw_type": "main",
+      "source_pdf": "official-draws/brisbane-atp-2027.pdf",
+      "draw_size": 32,
+      "players": [
+        {
+          "position": 1,
+          "name": "Zverev, Alexander",
+          "seed": 1,
+          "country": "GER",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 3,
+          "name": "Collignon, Raphael",
+          "seed": null,
+          "country": "BEL",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 4,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 5,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 6,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 7,
+          "name": "Humbert, Ugo",
+          "seed": null,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 8,
+          "name": "Buse, Ignacio",
+          "seed": 7,
+          "country": "PER",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 9,
+          "name": "Fritz, Taylor",
+          "seed": 3,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 10,
+          "name": "Popyrin, Alexei",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 11,
+          "name": "Dedura, Diego",
+          "seed": null,
+          "country": "GER",
+          "entry": "NG",
+          "kind": "player"
+        },
+        {
+          "position": 12,
+          "name": "Faria, Jaime",
+          "seed": null,
+          "country": "POR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 13,
+          "name": "Halys, Quentin",
+          "seed": null,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 14,
+          "name": "Rinderknech, Arthur",
+          "seed": null,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 15,
+          "name": "Machac, Tomas",
+          "seed": null,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 16,
+          "name": "Tien, Learner",
+          "seed": 6,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 17,
+          "name": "Arnaldi, Matteo",
+          "seed": 8,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 18,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 19,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 20,
+          "name": "Walton, Adam",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 22,
+          "name": "Mannarino, Adrian",
+          "seed": null,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 24,
+          "name": "De Minaur, Alex",
+          "seed": 4,
+          "country": "AUS",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 26,
+          "name": "Duckworth, James",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 27,
+          "name": "Borges, Nuno",
+          "seed": null,
+          "country": "POR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 28,
+          "name": "Baez, Sebastian",
+          "seed": null,
+          "country": "ARG",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 29,
+          "name": "Norrie, Cameron",
+          "seed": null,
+          "country": "GBR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 30,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 31,
+          "name": "Shapovalov, Denis",
+          "seed": null,
+          "country": "CAN",
+          "entry": null,
+          "kind": "player"
+        }
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24
+        },
+        {
+          "match": 13,
+          "player1_position": 25,
+          "player2_position": 26
+        },
+        {
+          "match": 14,
+          "player1_position": 27,
+          "player2_position": 28
+        },
+        {
+          "match": 15,
+          "player1_position": 29,
+          "player2_position": 30
+        },
+        {
+          "match": 16,
+          "player1_position": 31,
+          "player2_position": 32
+        }
+      ]
+    },
+    {
+      "id": "brisbane-wta-2027",
+      "tour": "WTA",
+      "tournament": "Brisbane International",
+      "draw_type": "main",
+      "source_pdf": "official-draws/brisbane-wta-2027.pdf",
+      "draw_size": 64,
+      "players": [
+        {
+          "position": 2,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 10,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 18,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 19,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 26,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 27,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 30,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 34,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 36,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 42,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 46,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 50,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 58,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 59,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        }
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24
+        },
+        {
+          "match": 13,
+          "player1_position": 25,
+          "player2_position": 26
+        },
+        {
+          "match": 14,
+          "player1_position": 27,
+          "player2_position": 28
+        },
+        {
+          "match": 15,
+          "player1_position": 29,
+          "player2_position": 30
+        },
+        {
+          "match": 16,
+          "player1_position": 31,
+          "player2_position": 32
+        },
+        {
+          "match": 17,
+          "player1_position": 33,
+          "player2_position": 34
+        },
+        {
+          "match": 18,
+          "player1_position": 35,
+          "player2_position": 36
+        },
+        {
+          "match": 19,
+          "player1_position": 37,
+          "player2_position": 38
+        },
+        {
+          "match": 20,
+          "player1_position": 39,
+          "player2_position": 40
+        },
+        {
+          "match": 21,
+          "player1_position": 41,
+          "player2_position": 42
+        },
+        {
+          "match": 22,
+          "player1_position": 43,
+          "player2_position": 44
+        },
+        {
+          "match": 23,
+          "player1_position": 45,
+          "player2_position": 46
+        },
+        {
+          "match": 24,
+          "player1_position": 47,
+          "player2_position": 48
+        },
+        {
+          "match": 25,
+          "player1_position": 49,
+          "player2_position": 50
+        },
+        {
+          "match": 26,
+          "player1_position": 51,
+          "player2_position": 52
+        },
+        {
+          "match": 27,
+          "player1_position": 53,
+          "player2_position": 54
+        },
+        {
+          "match": 28,
+          "player1_position": 55,
+          "player2_position": 56
+        },
+        {
+          "match": 29,
+          "player1_position": 57,
+          "player2_position": 58
+        },
+        {
+          "match": 30,
+          "player1_position": 59,
+          "player2_position": 60
+        },
+        {
+          "match": 31,
+          "player1_position": 61,
+          "player2_position": 62
+        },
+        {
+          "match": 32,
+          "player1_position": 63,
+          "player2_position": 64
+        }
+      ]
+    }
+  ]
+}
