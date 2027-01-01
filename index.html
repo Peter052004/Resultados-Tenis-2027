@@ -123,6 +123,7 @@ async function loadQualifying(tour, drawId, eventName){
   if(!saved&&item.first_round_matches)item.first_round_matches.forEach((official,i)=>{const match=qualifyingRounds[0][i];if(!match)return;match.score=official.score||"";if(official.winner_name){match.winner=[match.a,match.b].find(p=>p&&p.name===official.winner_name)||null;if(match.winner&&qualifyingRounds[1][Math.floor(i/2)]){const next=qualifyingRounds[1][Math.floor(i/2)];if(i%2===0)next.a=match.winner;else next.b=match.winner;}}});
   qualifyingCurrent=Math.min(saved?.current||0,1);
   ["catalogView","unavailableView","bracketView","atpBracketView","universalDrawView"].forEach(id=>document.getElementById(id).classList.add("hidden")); document.getElementById("qualifyingView").classList.remove("hidden");
+  document.getElementById("backMainDraw").textContent=(qualifyingDrawId==="brisbane-wta-qualifying-2027"||qualifyingDrawId==="brisbane-atp-qualifying-2027")?"Volver al cuadro principal":"Volver al calendario";
   document.getElementById("qualifyingTitle").textContent=qualifyingEventName+" 2027 · Previa "+tour; document.getElementById("qualifyingSubtitle").textContent=(tour==="WTA"?"Individual femenino":"Individual masculino")+" · Cuadro oficial de clasificación · "+item.draw_size+" plazas"; renderQualifying();
 }
 function saveQualifying(){localStorage.setItem("tdm_qualifying_"+qualifyingDrawId+"_v1",JSON.stringify({rounds:qualifyingRounds,current:qualifyingCurrent}));}
