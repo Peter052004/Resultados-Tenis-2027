@@ -26,6 +26,8 @@ jobs:
         run: python scripts/extract_draws.py
       - name: Construir datos de cuadros principales
         run: python scripts/build_main_draws.py
+      - name: Validar integridad de los cuadros
+        run: python scripts/validate_main_draws.py
       - name: Guardar cambios detectados
         run: |
           git config user.name "github-actions[bot]"
