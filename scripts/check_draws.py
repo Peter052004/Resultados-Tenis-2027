@@ -23,7 +23,22 @@ SOURCES = [
         "id": "brisbane-wta-2027",
         "tour": "WTA",
         "tournament": "Brisbane International",
+        "draw_type": "main",
         "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/MDS.pdf",
+    },
+    {
+        "id": "brisbane-atp-qualifying-2027",
+        "tour": "ATP",
+        "tournament": "Brisbane International",
+        "draw_type": "qualifying",
+        "url": "https://www.protennislive.com/posting/2027/339/qs.pdf",
+    },
+    {
+        "id": "brisbane-wta-qualifying-2027",
+        "tour": "WTA",
+        "tournament": "Brisbane International",
+        "draw_type": "qualifying",
+        "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf",
     },
     {
         "id": "auckland-wta-2027",
@@ -47,6 +62,7 @@ SOURCES = [
 
 def result_base(source):
     return {
+        "draw_type": source.get("draw_type", "main"),
         **source,
         "available": False,
         "status": "error",
