@@ -30,7 +30,7 @@ def main():
             continue
 
         with fitz.open(pdf_path) as doc:
-            source_text = "\\n".join(page.get_text("text", sort=True) for page in doc)
+            source_text = "\n".join(page.get_text("text", sort=True) for page in doc)
         players = parse_draw(source_text, source["draw_size"])
         positions = [player["position"] for player in players]
         expected = list(range(1, source["draw_size"] + 1))
@@ -64,14 +64,14 @@ def main():
         })
 
     if errors:
-        raise SystemExit("No se publican cuadros de previa incompletos:\\n" + "\\n".join(errors))
+        raise SystemExit("No se publican cuadros de previa incompletos:\n" + "\n".join(errors))
 
     OUT.write_text(
         json.dumps({
             "season": registry.get("season"),
             "generated_at": status.get("generated_at"),
             "tournaments": items,
-        }, ensure_ascii=False, indent=2) + "\\n",
+        }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps({
