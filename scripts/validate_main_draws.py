@@ -1,5 +1,4 @@
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -7,8 +6,10 @@ REGISTRY = json.loads((ROOT / "draw-sources.json").read_text(encoding="utf-8"))
 STATUS = json.loads((ROOT / "draw-status.json").read_text(encoding="utf-8"))
 DATA = json.loads((ROOT / "main-draws.json").read_text(encoding="utf-8"))
 
+
 def fail(message):
     raise SystemExit("ERROR: " + message)
+
 
 sources = {item["id"]: item for item in REGISTRY.get("sources", []) if item.get("draw_type") == "main"}
 status = {item["id"]: item for item in STATUS.get("draws", [])}
@@ -37,6 +38,7 @@ for draw in tournaments:
     if positions != list(range(1, size + 1)):
         fail(f"{draw_id}: posiciones duplicadas, desordenadas o incompletas")
     seeds = []
+    missing_countries = []
     for player in players:
         kind = player.get("kind")
         if kind not in {"player", "bye", "qualifier"}:
@@ -44,10 +46,20 @@ for draw in tournaments:
         name = player.get("name")
         if not isinstance(name, str) or not name.strip():
             fail(f"{draw_id}: nombre vacío en posición {player.get('position')}")
+        if "…" in name or "..." in name:
+            fail(f"{draw_id}: nombre truncado publicado en posición {player.get('position')}")
         if kind == "bye" and name.lower() != "bye":
             fail(f"{draw_id}: plaza BYE mal identificada")
         if kind == "qualifier" and name.lower() not in {"qualifier", "qualifer"}:
             fail(f"{draw_id}: plaza qualifier mal identificada")
+        country = player.get("country")
+        if country is not None and (not isinstance(country, str) or len(country) != 3 or not country.isalpha() or not country.isupper()):
+            fail(f"{draw_id}: código de país no válido en posición {player.get('position')}")
+        if kind == "player" and country is None:
+            missing_countries.append(player["position"])
+        correction = player.get("correction")
+        if correction and (not correction.get("source", "").startswith("https://") or not correction.get("reason")):
+            fail(f"{draw_id}: corrección sin evidencia válida en posición {player.get('position')}")
         seed = player.get("seed")
         if seed is not None:
             if not isinstance(seed, int) or not 1 <= seed <= size:
@@ -64,12 +76,12 @@ for draw in tournaments:
     checked = status.get(draw_id, {})
     if not checked.get("available") or draw.get("source_pdf") != checked.get("file"):
         fail(f"{draw_id}: fuente PDF no coincide con la descarga validada")
-    suspicious = [
-        f'p{p["position"]}:{p["name"]}'
-        for p in players
-        if p.get("kind") == "player" and ("…" in p["name"] or "..." in p["name"] or len(p["name"].strip()) < 4)
-    ]
-    if suspicious:
-        print(f"AVISO {draw_id}: revisar nombres posiblemente truncados: {', '.join(suspicious)}")
+    warnings = draw.get("quality_warnings", [])
+    if not isinstance(warnings, list):
+        fail(f"{draw_id}: quality_warnings debe ser una lista")
+    if missing_countries and len(warnings) < len(missing_countries):
+        fail(f"{draw_id}: faltan avisos para países no indicados en el PDF")
+    if missing_countries:
+        print(f"AVISO {draw_id}: países no indicados en el PDF oficial en posiciones {missing_countries}")
 
 print(f"OK: {len(tournaments)} cuadros principales validados.")
