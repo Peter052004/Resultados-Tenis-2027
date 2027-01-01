@@ -1,7 +1,7 @@
 import json
 import re
 from pathlib import Path
-import fitz
+import pymupdf as fitz
 
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / "official-draws"
@@ -14,14 +14,14 @@ OUT = ROOT / "main-draws.json"
 def parse_draw(text, draw_size):
     rows = []
     for line in text.splitlines():
-        match = re.match(r"^\\s*(\\d{1,3})\\s+(.*)$", line)
+        match = re.match(r"^\s*(\d{1,3})\s+(.*)$", line)
         if not match:
             continue
         position = int(match.group(1))
         if not 1 <= position <= draw_size:
             continue
         rest = match.group(2).strip()
-        if re.search(r"\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\b|\\b20\\d{2}\\b|\\bUSD\\b|\\$\\s*[\\d,]", rest, re.I):
+        if re.search(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b|\b20\d{2}\b|\bUSD\b|\$\s*[\d,]", rest, re.I):
             continue
         if not rest:
             continue
@@ -33,27 +33,27 @@ def parse_draw(text, draw_size):
         if tokens and tokens[0] in {"WC", "NG", "Q"}:
             entry = tokens.pop(0)
         remainder = " ".join(tokens).strip()
-        if re.match(r"^Bye\\b", remainder, re.I):
+        if re.match(r"^Bye\b", remainder, re.I):
             rows.append({"position": position, "name": "Bye", "seed": seed, "country": None, "entry": entry, "kind": "bye"})
             continue
-        if re.match(r"^(Qualifer|Qualifier)\\b", remainder, re.I):
+        if re.match(r"^(Qualifer|Qualifier)\b", remainder, re.I):
             rows.append({"position": position, "name": "Qualifier", "seed": seed, "country": None, "entry": entry, "kind": "qualifier"})
             continue
 
         # ATP/WTA PDFs sometimes place the next bracket's seed immediately after
         # a country code (e.g. JPNN. Osaka). Accept only a 3-letter code boundary.
-        country_match = re.search(r"\\s+([A-Z]{3})(?=\\s|$|[A-Z]\\.)", remainder)
+        country_match = re.search(r"\s+([A-Z]{3})(?=\s|$|[A-Z]\.)", remainder)
         country = country_match.group(1) if country_match else None
         name_part = remainder[:country_match.start()].strip() if country_match else remainder
 
         # When a country is absent in the official PDF, keep it null. Do not
         # mistake the adjacent bracket column for part of the player's name.
         if not country_match:
-            raw = re.sub(r"^\\s*\\d{1,3}\\s+", "", line)
-            raw = re.sub(r"^(?:(?:\\d+)\\s+)?(?:(?:WC|NG|Q)\\s*)?", "", raw)
-            name_part = re.split(r"\\s{2,}", raw.strip())[0].strip()
+            raw = re.sub(r"^\s*\d{1,3}\s+", "", line)
+            raw = re.sub(r"^(?:(?:\d+)\s+)?(?:(?:WC|NG|Q)\s*)?", "", raw)
+            name_part = re.split(r"\s{2,}", raw.strip())[0].strip()
 
-        name_part = re.sub(r"\\s+", " ", name_part)
+        name_part = re.sub(r"\s+", " ", name_part)
         if not name_part or not re.search(r"[A-Za-z]", name_part):
             continue
         rows.append({"position": position, "name": name_part.title(), "seed": seed, "country": country, "entry": entry, "kind": "player"})
