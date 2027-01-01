@@ -1,1 +1,70 @@
-{"season":2027,"description":"Registro central de fuentes oficiales. Cada torneo debe tener URLs verificadas y tamaño de cuadro; no se deben inventar IDs ni rutas.","sources":[{"id":"brisbane-atp-2027","tour":"ATP","tournament":"Brisbane International","draw_type":"main","draw_size":32,"url":"https://www.protennislive.com/posting/2027/339/mds.pdf"},{"id":"brisbane-wta-2027","tour":"WTA","tournament":"Brisbane International","draw_type":"main","draw_size":64,"url":"https://wtafiles.wtatennis.com/pdf/draws/2027/800/MDS.pdf"},{"id":"brisbane-atp-qualifying-2027","tour":"ATP","tournament":"Brisbane International","draw_type":"qualifying","draw_size":24,"url":"https://www.protennislive.com/posting/2027/339/qs.pdf"},{"id":"brisbane-wta-qualifying-2027","tour":"WTA","tournament":"Brisbane International","draw_type":"qualifying","draw_size":24,"url":"https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf"},{"id":"auckland-wta-2027","tour":"WTA","tournament":"ASB Classic","draw_type":"main","draw_size":32,"url":"https://wtafiles.wtatennis.com/pdf/draws/2027/1049/MDS.pdf"},{"id":"adelaide-wta-2027","tour":"WTA","tournament":"Adelaide International","draw_type":"main","draw_size":32,"url":"https://wtafiles.wtatennis.com/pdf/draws/2027/2014/MDS.pdf"},{"id":"australian-open-wta-2027","tour":"WTA","tournament":"Australian Open","draw_type":"main","draw_size":128,"url":"https://wtafiles.wtatennis.com/pdf/draws/2027/901/MDS.pdf"}]}
+{
+  "season": 2027,
+  "description": "Registro central de fuentes oficiales. Cada torneo debe tener URLs verificadas y tamaño de cuadro; no se deben inventar IDs ni rutas.",
+  "sources": [
+    {
+      "id": "brisbane-atp-2027",
+      "tour": "ATP",
+      "tournament": "Brisbane International",
+      "draw_type": "main",
+      "draw_size": 32,
+      "url": "https://www.protennislive.com/posting/2027/339/mds.pdf"
+    },
+    {
+      "id": "brisbane-wta-2027",
+      "tour": "WTA",
+      "tournament": "Brisbane International",
+      "draw_type": "main",
+      "draw_size": 64,
+      "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/MDS.pdf"
+    },
+    {
+      "id": "brisbane-atp-qualifying-2027",
+      "tour": "ATP",
+      "tournament": "Brisbane International",
+      "draw_type": "qualifying",
+      "draw_size": 24,
+      "url": "https://www.protennislive.com/posting/2027/339/qs.pdf"
+    },
+    {
+      "id": "brisbane-wta-qualifying-2027",
+      "tour": "WTA",
+      "tournament": "Brisbane International",
+      "draw_type": "qualifying",
+      "draw_size": 24,
+      "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf"
+    },
+    {
+      "id": "auckland-wta-2027",
+      "tour": "WTA",
+      "tournament": "ASB Classic",
+      "draw_type": "main",
+      "draw_size": 32,
+      "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/MDS.pdf"
+    },
+    {
+      "id": "adelaide-wta-2027",
+      "tour": "WTA",
+      "tournament": "Adelaide International",
+      "draw_type": "main",
+      "draw_size": 32,
+      "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/2014/MDS.pdf"
+    },
+    {
+      "id": "australian-open-wta-2027",
+      "tour": "WTA",
+      "tournament": "Australian Open",
+      "draw_type": "main",
+      "draw_size": 128,
+      "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/901/MDS.pdf"
+    },
+    {
+      "id": "auckland-wta-qualifying-2027",
+      "tour": "WTA",
+      "tournament": "ASB Classic",
+      "draw_type": "qualifying",
+      "draw_size": 24,
+      "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/QS.pdf"
+    }
+  ]
+}
