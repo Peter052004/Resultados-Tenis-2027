@@ -104,8 +104,7 @@ async function loadQualifying(tour){
   const saved=(()=>{try{return JSON.parse(localStorage.getItem(qualifyingKey+"_"+tour))}catch(e){return null}})();
   qualifyingRounds=saved?.rounds||[
     Array.from({length:12},(_,i)=>({a:item.players.find(p=>p.position===i*2+1),b:item.players.find(p=>p.position===i*2+2),score:"",winner:null})),
-    Array.from({length:6},()=>({a:null,b:null,score:"",winner:null})),
-    Array.from({length:3},()=>({a:null,b:null,score:"",winner:null}))
+    Array.from({length:6},()=>({a:null,b:null,score:"",winner:null}))
   ];
   qualifyingCurrent=saved?.current||0;
   document.getElementById("catalogView").classList.add("hidden");
@@ -125,17 +124,17 @@ function setQualifyingWinner(round,index,side){
   saveQualifying();renderQualifying();
 }
 function renderQualifying(){
-  const labels=["Primera ronda · Q1","Segunda ronda · Q2","Ronda final · Q3"];
+  const labels=["Primera ronda · Q1","Ronda final · Q2"];
   const list=qualifyingRounds[qualifyingCurrent];
-  document.getElementById("qualifyingTabs").innerHTML=labels.map((x,i)=>'<button class="'+(i===qualifyingCurrent?"active":"")+'" data-qround="'+i+'">'+["Q1","Q2","Q3"][i]+"</button>").join("");
+  document.getElementById("qualifyingTabs").innerHTML=labels.map((x,i)=>'<button class="'+(i===qualifyingCurrent?"active":"")+'" data-qround="'+i+'">'+["Q1","Q2"][i]+"</button>").join("");
   document.getElementById("qualifyingProgress").textContent=list.filter(m=>m.winner).length+" / "+list.length+" partidos decididos";
   document.getElementById("qualifyingPrev").disabled=qualifyingCurrent===0;
-  document.getElementById("qualifyingNext").disabled=qualifyingCurrent===2;
+  document.getElementById("qualifyingNext").disabled=qualifyingCurrent===1;
   document.getElementById("qualifyingMatches").innerHTML=list.map((m,i)=>{
     const player=(p,side)=>{if(!p)return '<div class="player bye">Por determinar</div>';const meta=p.seed?'<span class="seed">('+p.seed+')</span>':p.wildcard?'<span class="seed">WC</span>':'';return '<div class="player '+(m.winner&&m.winner.position===p.position?'winner':'')+'"><span>'+meta+escapeHtml(p.name)+'</span><span class="seed">'+escapeHtml(p.country||"")+'</span></div><button class="choose '+(m.winner&&m.winner.position===p.position?'selected':'')+'" data-qwinner="'+side+'" data-qindex="'+i+'" '+(!m.a||!m.b?'disabled':'')+'>'+(m.winner&&m.winner.position===p.position?'✓ Ganador/a':'Marcar ganador/a')+'</button>'};
     return '<article class="match"><div class="matchtop"><span>PARTIDO '+(i+1)+'</span><span>'+(m.winner?'FINALIZADO':'PENDIENTE')+'</span></div>'+player(m.a,"a")+player(m.b,"b")+'<input class="score" data-qscore="'+i+'" placeholder="Marcador" value="'+escapeHtml(m.score||"")+'"></article>';
   }).join("");
-  const qualifiers=qualifyingRounds[2].map(m=>m.winner).filter(Boolean);
+  const qualifiers=qualifyingRounds[1].map(m=>m.winner).filter(Boolean);
   document.getElementById("qualifyingChampions").innerHTML=qualifiers.length?'<div class="champ">CLASIFICADOS/AS AL CUADRO PRINCIPAL'+qualifiers.map(p=>'<b>'+escapeHtml(p.name)+'</b>').join("")+'</div>':"";
   document.querySelectorAll("[data-qround]").forEach(b=>b.onclick=()=>{qualifyingCurrent=+b.dataset.qround;saveQualifying();renderQualifying()});
   document.querySelectorAll("[data-qwinner]").forEach(b=>b.onclick=()=>setQualifyingWinner(qualifyingCurrent,+b.dataset.qindex,b.dataset.qwinner));
@@ -145,7 +144,7 @@ document.getElementById("showQualifyingWTA").onclick=()=>loadQualifying("WTA");
 document.getElementById("showQualifyingATP").onclick=()=>loadQualifying("ATP");
 document.getElementById("backMainDraw").onclick=()=>{document.getElementById("qualifyingView").classList.add("hidden");if(qualifyingTour==="WTA"){document.getElementById("bracketView").classList.remove("hidden");render()}else{document.getElementById("atpBracketView").classList.remove("hidden");renderATP()}};
 document.getElementById("qualifyingPrev").onclick=()=>{qualifyingCurrent=Math.max(0,qualifyingCurrent-1);saveQualifying();renderQualifying()};
-document.getElementById("qualifyingNext").onclick=()=>{qualifyingCurrent=Math.min(2,qualifyingCurrent+1);saveQualifying();renderQualifying()};
+document.getElementById("qualifyingNext").onclick=()=>{qualifyingCurrent=Math.min(1,qualifyingCurrent+1);saveQualifying();renderQualifying()};
 document.getElementById("resetQualifying").onclick=()=>{if(confirm("¿Restablecer los resultados de la previa?")){localStorage.removeItem(qualifyingKey+"_"+qualifyingTour);qualifyingData=null;loadQualifying(qualifyingTour)}};
 
 
