@@ -165,22 +165,65 @@ function officialPlayerToSlot(player){
   if(player.entry==="NG") slot.ng=true;
   return slot;
 }
+function rebuildWtaWithOfficialSlots(newSlots,oldRounds){
+  slots=newSlots;
+  const previous=Array.isArray(oldRounds)?oldRounds:[];
+  rounds=[];
+  rounds.push(Array.from({length:slots.length/2},(_,i)=>({a:slots[2*i],b:slots[2*i+1],score:previous[0]?.[i]?.score||"",winner:null})));
+  for(let r=1;r<6;r++) rounds.push(Array.from({length:slots.length/Math.pow(2,r+1)},(_,i)=>({a:null,b:null,score:previous[r]?.[i]?.score||"",winner:null})));
+  for(let r=0;r<6;r++){
+    rounds[r].forEach((m,i)=>{
+      const old=previous[r]?.[i];
+      if(r===0){
+        if(m.a?.n==="BYE") m.winner=m.b;
+        else if(m.b?.n==="BYE") m.winner=m.a;
+      }
+      if(old?.winner){
+        const side=old.a&&old.winner.n===old.a.n?"a":old.b&&old.winner.n===old.b.n?"b":null;
+        if(side&&m[side]&&m[side].n!=="BYE") m.winner=m[side];
+      }
+      if(m.winner&&r<5){
+        const next=rounds[r+1][Math.floor(i/2)];
+        if(i%2===0) next.a=m.winner; else next.b=m.winner;
+      }
+    });
+  }
+}
+function rebuildAtpWithOfficialSlots(newSlots,oldRounds){
+  atpSlots=newSlots;
+  const previous=Array.isArray(oldRounds)?oldRounds:[];
+  atpRounds=[Array.from({length:atpSlots.length/2},(_,i)=>({a:atpSlots[2*i],b:atpSlots[2*i+1],score:previous[0]?.[i]?.score||"",winner:null}))];
+  for(let r=1;r<5;r++) atpRounds.push(Array.from({length:atpSlots.length/Math.pow(2,r+1)},(_,i)=>({a:null,b:null,score:previous[r]?.[i]?.score||"",winner:null})));
+  for(let r=0;r<5;r++){
+    atpRounds[r].forEach((m,i)=>{
+      const old=previous[r]?.[i];
+      if(old?.winner){
+        const side=old.a&&old.winner.n===old.a.n?"a":old.b&&old.winner.n===old.b.n?"b":null;
+        if(side&&m[side]&&m[side].n!=="BYE") m.winner=m[side];
+      }
+      if(m.winner&&r<4){
+        const next=atpRounds[r+1][Math.floor(i/2)];
+        if(i%2===0) next.a=m.winner; else next.b=m.winner;
+      }
+    });
+  }
+}
 async function syncOfficialMainDraws(){
   try{
     const response=await fetch("./main-draws.json?updated="+Date.now(),{cache:"no-store"});
     if(!response.ok) throw new Error("No se pudo cargar main-draws.json");
     const payload=await response.json();
-    const wta=payload.tournaments.find(t=>t.id==="brisbane-wta-2027");
-    const atp=payload.tournaments.find(t=>t.id==="brisbane-atp-2027");
-    if(wta && wta.players.length===wta.draw_size){
-      slots=wta.players.sort((a,b)=>a.position-b.position).map(officialPlayerToSlot);
-      if(!localStorage.getItem(key)) init();
-      render();
+    const wta=payload.tournaments.find(t=>t.id==="brisbane-wta-2027"&&t.draw_type==="main");
+    const atp=payload.tournaments.find(t=>t.id==="brisbane-atp-2027"&&t.draw_type==="main");
+    if(wta && wta.players.length===wta.draw_size && wta.players.length===64){
+      const saved=(()=>{try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}})();
+      rebuildWtaWithOfficialSlots(wta.players.slice().sort((a,b)=>a.position-b.position).map(officialPlayerToSlot),saved?.rounds);
+      current=Math.min(saved?.current||0,5);save();render();
     }
-    if(atp && atp.players.length===atp.draw_size){
-      atpSlots=atp.players.sort((a,b)=>a.position-b.position).map(officialPlayerToSlot);
-      if(!localStorage.getItem(atpKey)) initATP();
-      renderATP();
+    if(atp && atp.players.length===atp.draw_size && atp.players.length===32){
+      const saved=(()=>{try{return JSON.parse(localStorage.getItem(atpKey))}catch(e){return null}})();
+      rebuildAtpWithOfficialSlots(atp.players.slice().sort((a,b)=>a.position-b.position).map(officialPlayerToSlot),saved?.rounds);
+      atpCurrent=Math.min(saved?.current||0,4);saveATP();renderATP();
     }
   }catch(error){
     console.warn("Se mantienen los cuadros de respaldo:",error);
