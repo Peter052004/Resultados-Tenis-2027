@@ -120,7 +120,7 @@ function saveQualifying(){localStorage.setItem(qualifyingKey+"_"+qualifyingTour,
 function setQualifyingWinner(round,index,side){
   const m=qualifyingRounds[round][index],p=side==="a"?m.a:m.b;if(!p)return;
   m.winner=p;
-  if(round<2){const next=qualifyingRounds[round+1][Math.floor(index/2)];if(index%2===0)next.a=p;else next.b=p;next.winner=null;next.score="";const final=qualifyingRounds[2][Math.floor(Math.floor(index/2)/2)];if(round===1)final.winner=null;}
+  if(round===0){const next=qualifyingRounds[1][Math.floor(index/2)];if(index%2===0)next.a=p;else next.b=p;next.winner=null;next.score="";}
   saveQualifying();renderQualifying();
 }
 function renderQualifying(){
