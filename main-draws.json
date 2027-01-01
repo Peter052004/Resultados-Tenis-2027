@@ -1,6 +1,6 @@
 {
   "season": 2027,
-  "generated_at": "2027-01-01T18:34:27.349259+00:00",
+  "generated_at": "2027-01-01T18:37:32.748089+00:00",
   "tournaments": [
     {
       "id": "brisbane-atp-2027",
@@ -172,9 +172,9 @@
         },
         {
           "position": 21,
-          "name": "Diaz",
+          "name": "Diaz Acosta, Facundo",
           "seed": null,
-          "country": "ACO",
+          "country": "ARG",
           "entry": null,
           "kind": "player"
         },
@@ -196,9 +196,9 @@
         },
         {
           "position": 24,
-          "name": "De",
+          "name": "De Minaur, Alex",
           "seed": 4,
-          "country": "MIN",
+          "country": "AUS",
           "entry": null,
           "kind": "player"
         },
