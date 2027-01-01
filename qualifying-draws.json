@@ -1,0 +1,216 @@
+{
+  "generated_at": "2027-01-01",
+  "note": "Datos de la fase previa WTA Brisbane transcritos del cuadro oficial QS.pdf. El cuadro ATP se incorporará cuando la comprobación confirme la descarga y se pueda validar su contenido.",
+  "tournaments": [
+    {
+      "id": "brisbane-wta-qualifying-2027",
+      "tour": "WTA",
+      "tournament": "Brisbane International",
+      "draw_type": "qualifying",
+      "source": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf",
+      "draw_size": 24,
+      "rounds": [
+        "Q1",
+        "Q2",
+        "Q3"
+      ],
+      "players": [
+        {
+          "position": 1,
+          "name": "Maria Timofeeva",
+          "seed": 1,
+          "country": "UZB"
+        },
+        {
+          "position": 2,
+          "name": "Teodora Kostovic",
+          "country": "SRB"
+        },
+        {
+          "position": 3,
+          "name": "Jil Teichmann",
+          "country": "SUI"
+        },
+        {
+          "position": 4,
+          "name": "Katarzyna Kawa",
+          "seed": 8,
+          "country": "POL"
+        },
+        {
+          "position": 5,
+          "name": "Oleksandra Oliynykova",
+          "seed": 2,
+          "country": "UKR"
+        },
+        {
+          "position": 6,
+          "name": "Olivia Gadecki",
+          "wildcard": true,
+          "country": "AUS"
+        },
+        {
+          "position": 7,
+          "name": "Anastasiia Sobolieva",
+          "country": "UKR"
+        },
+        {
+          "position": 8,
+          "name": "Noma Noha Akugue",
+          "seed": 9,
+          "country": "GER"
+        },
+        {
+          "position": 9,
+          "name": "Polina Kudermetova",
+          "seed": 3,
+          "country": "UZB"
+        },
+        {
+          "position": 10,
+          "name": "Rebecca Sramkova",
+          "country": "SVK"
+        },
+        {
+          "position": 11,
+          "name": "Tahlia Kokkinis",
+          "wildcard": true,
+          "country": "AUS"
+        },
+        {
+          "position": 12,
+          "name": "Lucia Bronzetti",
+          "seed": 12,
+          "country": "ITA"
+        },
+        {
+          "position": 13,
+          "name": "Aliaksandra Sasnovich",
+          "seed": 4
+        },
+        {
+          "position": 14,
+          "name": "Maddison Inglis",
+          "country": "AUS"
+        },
+        {
+          "position": 15,
+          "name": "Lizette Cabrera",
+          "wildcard": true,
+          "country": "AUS"
+        },
+        {
+          "position": 16,
+          "name": "Kristina Liutova",
+          "seed": 7
+        },
+        {
+          "position": 17,
+          "name": "Shuai Zhang",
+          "seed": 5,
+          "country": "CHN"
+        },
+        {
+          "position": 18,
+          "name": "Storm Hunter",
+          "country": "AUS"
+        },
+        {
+          "position": 19,
+          "name": "Mia Wan",
+          "wildcard": true,
+          "country": "AUS"
+        },
+        {
+          "position": 20,
+          "name": "Elizara Yaneva",
+          "seed": 11,
+          "country": "BUL"
+        },
+        {
+          "position": 21,
+          "name": "Anastasia Zakharova",
+          "seed": 6
+        },
+        {
+          "position": 22,
+          "name": "Irina-Camelia Begu",
+          "country": "ROU"
+        },
+        {
+          "position": 23,
+          "name": "Jodie Burrage",
+          "country": "GBR"
+        },
+        {
+          "position": 24,
+          "name": "Kayla Day",
+          "seed": 10,
+          "country": "USA"
+        }
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24
+        }
+      ]
+    }
+  ]
+}
