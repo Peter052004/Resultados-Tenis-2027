@@ -1,6 +1,6 @@
 {
   "generated_at": "2027-01-01",
-  "note": "Datos de la fase previa WTA Brisbane transcritos del cuadro oficial QS.pdf. El cuadro ATP se incorporará cuando la comprobación confirme la descarga y se pueda validar su contenido.",
+  "note": "Datos contrastados con los PDF oficiales descargados. Los resultados WTA Q1 se incluyen cuando aparecen impresos en el documento oficial.",
   "tournaments": [
     {
       "id": "brisbane-wta-qualifying-2027",
@@ -146,6 +146,274 @@
           "name": "Kayla Day",
           "seed": 10,
           "country": "USA"
+        }
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2,
+          "winner_name": "Maria Timofeeva",
+          "score": "76(6) 76(4)"
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4,
+          "winner_name": "Jil Teichmann",
+          "score": "64 64"
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6,
+          "winner_name": "Olivia Gadecki",
+          "score": "62 60"
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8,
+          "winner_name": "Noma Noha Akugue",
+          "score": "76(7) 62"
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10,
+          "winner_name": "Rebecca Sramkova",
+          "score": "63 76(3)"
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12,
+          "winner_name": "Lucia Bronzetti",
+          "score": "64 61"
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14,
+          "winner_name": "Aliaksandra Sasnovich",
+          "score": "61 63"
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16,
+          "winner_name": "Lizette Cabrera",
+          "score": "75 61"
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18,
+          "winner_name": "Shuai Zhang",
+          "score": "63 63"
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20,
+          "winner_name": "Elizara Yaneva",
+          "score": "61 76(4)"
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22,
+          "winner_name": "Irina-Camelia Begu-Crivoi",
+          "score": "64 64"
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24,
+          "winner_name": "Kayla Day",
+          "score": "67(8) 62 62"
+        }
+      ]
+    },
+    {
+      "id": "brisbane-atp-qualifying-2027",
+      "tour": "ATP",
+      "tournament": "Brisbane International",
+      "draw_type": "qualifying",
+      "source": "https://www.protennislive.com/posting/2027/339/qs.pdf",
+      "draw_size": 24,
+      "rounds": [
+        "Q1",
+        "Q2"
+      ],
+      "players": [
+        {
+          "position": 1,
+          "name": "Ethan Quinn",
+          "country": "USA",
+          "seed": 1,
+          "wildcard": false
+        },
+        {
+          "position": 2,
+          "name": "Casey Hoole",
+          "country": "AUS",
+          "seed": null,
+          "wildcard": true
+        },
+        {
+          "position": 3,
+          "name": "Borna Gojo",
+          "country": "CRO",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 4,
+          "name": "Otto Virtanen",
+          "country": "FIN",
+          "seed": 9,
+          "wildcard": false
+        },
+        {
+          "position": 5,
+          "name": "Zachary Svajda",
+          "country": "USA",
+          "seed": 2,
+          "wildcard": false
+        },
+        {
+          "position": 6,
+          "name": "Grigor Dimitrov",
+          "country": "BUL",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 7,
+          "name": "Dane Sweeny",
+          "country": "AUS",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 8,
+          "name": "Lloyd Harris",
+          "country": "RSA",
+          "seed": 10,
+          "wildcard": false
+        },
+        {
+          "position": 9,
+          "name": "Titouan Droguet",
+          "country": "FRA",
+          "seed": 3,
+          "wildcard": false
+        },
+        {
+          "position": 10,
+          "name": "Philip Sekulic",
+          "country": "AUS",
+          "seed": null,
+          "wildcard": true
+        },
+        {
+          "position": 11,
+          "name": "Sho Shimabukuro",
+          "country": "JPN",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 12,
+          "name": "Nishesh Basavareddy",
+          "country": "USA",
+          "seed": 11,
+          "wildcard": false
+        },
+        {
+          "position": 13,
+          "name": "Toby Samuel",
+          "country": "GBR",
+          "seed": 4,
+          "wildcard": false
+        },
+        {
+          "position": 14,
+          "name": "Stefano Travaglia",
+          "country": "ITA",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 15,
+          "name": "Cruz Hewitt",
+          "country": "AUS",
+          "seed": null,
+          "wildcard": true
+        },
+        {
+          "position": 16,
+          "name": "Yunchaokete Bu",
+          "country": "CHN",
+          "seed": 8,
+          "wildcard": false
+        },
+        {
+          "position": 17,
+          "name": "Jacob Fearnley",
+          "country": "GBR",
+          "seed": 5,
+          "wildcard": false
+        },
+        {
+          "position": 18,
+          "name": "Alexandre Muller",
+          "country": "FRA",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 19,
+          "name": "Aidan Mayo",
+          "country": "USA",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 20,
+          "name": "Benjamin Bonzi",
+          "country": "FRA",
+          "seed": 7,
+          "wildcard": false
+        },
+        {
+          "position": 21,
+          "name": "Marco Trungelliti",
+          "country": "ARG",
+          "seed": 6,
+          "wildcard": false
+        },
+        {
+          "position": 22,
+          "name": "Max Purcell",
+          "country": "AUS",
+          "seed": null,
+          "wildcard": true
+        },
+        {
+          "position": 23,
+          "name": "Soonwoo Kwon",
+          "country": "KOR",
+          "seed": null,
+          "wildcard": false
+        },
+        {
+          "position": 24,
+          "name": "Henrique Rocha",
+          "country": "POR",
+          "seed": 12,
+          "wildcard": false
         }
       ],
       "first_round_matches": [
