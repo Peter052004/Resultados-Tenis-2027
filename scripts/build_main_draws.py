@@ -81,7 +81,7 @@ for source in registry.get("sources", []):
         errors.append(f'{source["id"]}: no existe {checked["file"]}')
         continue
     with fitz.open(path) as doc:
-        source_text = "\\n".join(page.get_text("text", sort=True) for page in doc)
+        source_text = "\n".join(page.get_text("text", sort=True) for page in doc)
     players = parse_draw(source_text, source["draw_size"])
 
     # Apply only explicit, position-specific corrections with a traceable source.
@@ -128,9 +128,9 @@ for source in registry.get("sources", []):
         ],
     })
 if errors:
-    raise SystemExit("No se publican cuadros incompletos o con nombres truncados sin resolver:\\n" + "\\n".join(errors))
+    raise SystemExit("No se publican cuadros incompletos o con nombres truncados sin resolver:\n" + "\n".join(errors))
 OUT.write_text(
-    json.dumps({"season": registry.get("season"), "generated_at": status.get("generated_at"), "tournaments": items}, ensure_ascii=False, indent=2) + "\\n",
+    json.dumps({"season": registry.get("season"), "generated_at": status.get("generated_at"), "tournaments": items}, ensure_ascii=False, indent=2) + "\n",
     encoding="utf-8",
 )
 print(json.dumps({
