@@ -118,7 +118,7 @@ function renderQualifying(){
 }
 document.getElementById("showQualifyingWTA").onclick=()=>loadQualifying("WTA","brisbane-wta-qualifying-2027","Brisbane International");
 document.getElementById("showQualifyingATP").onclick=()=>loadQualifying("ATP","brisbane-atp-qualifying-2027","Brisbane International");
-document.getElementById("backMainDraw").onclick=()=>{document.getElementById("qualifyingView").classList.add("hidden");if(qualifyingTour==="WTA"){document.getElementById("bracketView").classList.remove("hidden");render()}else{document.getElementById("atpBracketView").classList.remove("hidden");renderATP()}};
+document.getElementById("backMainDraw").onclick=()=>{if(qualifyingDrawId!=="brisbane-wta-qualifying-2027"&&qualifyingDrawId!=="brisbane-atp-qualifying-2027"){showCatalog();return;}document.getElementById("qualifyingView").classList.add("hidden");if(qualifyingTour==="WTA"){document.getElementById("bracketView").classList.remove("hidden");render()}else{document.getElementById("atpBracketView").classList.remove("hidden");renderATP()}};
 document.getElementById("qualifyingPrev").onclick=()=>{qualifyingCurrent=Math.max(0,qualifyingCurrent-1);saveQualifying();renderQualifying()};
 document.getElementById("qualifyingNext").onclick=()=>{qualifyingCurrent=Math.min(1,qualifyingCurrent+1);saveQualifying();renderQualifying()};
 document.getElementById("resetQualifying").onclick=()=>{if(confirm("¿Restablecer los resultados de la previa?")){localStorage.removeItem("tdm_qualifying_"+qualifyingDrawId+"_v1");qualifyingData=null;loadQualifying(qualifyingTour,qualifyingDrawId,qualifyingEventName)}};
