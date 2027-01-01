@@ -1,10 +1,15 @@
 import json
 from pathlib import Path
 import pymupdf as fitz
-
-from scripts.build_main_draws import parse_draw
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# GitHub Actions executes this file directly, so Python initially adds only
+# the scripts/ directory to sys.path. Add the repository root for package imports.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.build_main_draws import parse_draw
 REGISTRY = ROOT / "draw-sources.json"
 STATUS = ROOT / "draw-status.json"
 OUT = ROOT / "qualifying-draws.json"
