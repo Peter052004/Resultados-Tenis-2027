@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:53:48.808722+00:00",
+  "generated_at": "2027-01-01T17:53:58.964175+00:00",
   "description": "Comprobación de disponibilidad de PDFs oficiales. No implica extracción automática de emparejamientos.",
   "draws": [
     {
@@ -11,7 +11,7 @@
       "file": "official-draws/brisbane-atp-2027.pdf",
       "sha256": "1f9217765398c7703098592017361f20df54c0bebb0aa3d437c9baa586c8b910",
       "size_bytes": 109519,
-      "checked_at": "2027-01-01T17:53:48.557020+00:00",
+      "checked_at": "2027-01-01T17:53:58.810905+00:00",
       "error": null
     },
     {
@@ -23,7 +23,7 @@
       "file": "official-draws/brisbane-wta-2027.pdf",
       "sha256": "54c78a141aab1745bbb441b86281dd852f4078e1db431db014d334694f1bc93f",
       "size_bytes": 231186,
-      "checked_at": "2027-01-01T17:53:48.808670+00:00",
+      "checked_at": "2027-01-01T17:53:58.964129+00:00",
       "error": null
     }
   ]
