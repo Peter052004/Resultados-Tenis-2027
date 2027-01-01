@@ -64,76 +64,82 @@ def parse_draw(text, draw_size):
     return [unique[pos] for pos in sorted(unique)]
 
 
-registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-status = json.loads(STATUS.read_text(encoding="utf-8"))
-overrides = json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {}
-status_by_id = {item["id"]: item for item in status.get("draws", [])}
-items = []
-errors = []
-for source in registry.get("sources", []):
-    if source.get("draw_type") != "main":
-        continue
-    checked = status_by_id.get(source["id"], {})
-    if not checked.get("available") or not checked.get("file"):
-        continue
-    path = ROOT / checked["file"]
-    if not path.exists():
-        errors.append(f'{source["id"]}: no existe {checked["file"]}')
-        continue
-    with fitz.open(path) as doc:
-        source_text = "\n".join(page.get_text("text", sort=True) for page in doc)
-    players = parse_draw(source_text, source["draw_size"])
-
-    # Apply only explicit, position-specific corrections with a traceable source.
-    for position, correction in overrides.get(source["id"], {}).items():
-        target = next((p for p in players if p["position"] == int(position)), None)
-        if not target:
-            errors.append(f'{source["id"]}: override para posición {position} sin plaza detectada')
+def main():
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    status = json.loads(STATUS.read_text(encoding="utf-8"))
+    overrides = json.loads(OVERRIDES.read_text(encoding="utf-8")) if OVERRIDES.exists() else {}
+    status_by_id = {item["id"]: item for item in status.get("draws", [])}
+    items = []
+    errors = []
+    for source in registry.get("sources", []):
+        if source.get("draw_type") != "main":
             continue
-        if not correction.get("name") or not correction.get("evidence_url"):
-            errors.append(f'{source["id"]}: override de posición {position} sin nombre o evidencia')
+        checked = status_by_id.get(source["id"], {})
+        if not checked.get("available") or not checked.get("file"):
             continue
-        target["name"] = correction["name"]
-        target["country"] = correction.get("country")
-        target["correction"] = {
-            "source": correction["evidence_url"],
-            "reason": correction.get("reason", "Corrección documentada")
-        }
+        path = ROOT / checked["file"]
+        if not path.exists():
+            errors.append(f'{source["id"]}: no existe {checked["file"]}')
+            continue
+        with fitz.open(path) as doc:
+            source_text = "\n".join(page.get_text("text", sort=True) for page in doc)
+        players = parse_draw(source_text, source["draw_size"])
+    
+        # Apply only explicit, position-specific corrections with a traceable source.
+        for position, correction in overrides.get(source["id"], {}).items():
+            target = next((p for p in players if p["position"] == int(position)), None)
+            if not target:
+                errors.append(f'{source["id"]}: override para posición {position} sin plaza detectada')
+                continue
+            if not correction.get("name") or not correction.get("evidence_url"):
+                errors.append(f'{source["id"]}: override de posición {position} sin nombre o evidencia')
+                continue
+            target["name"] = correction["name"]
+            target["country"] = correction.get("country")
+            target["correction"] = {
+                "source": correction["evidence_url"],
+                "reason": correction.get("reason", "Corrección documentada")
+            }
+    
+        positions = {player["position"] for player in players}
+        missing = sorted(set(range(1, source["draw_size"] + 1)) - positions)
+        if missing:
+            errors.append(f'{source["id"]}: faltan posiciones {missing}')
+            continue
+    
+        truncated = [p["position"] for p in players if p["kind"] == "player" and ("…" in p["name"] or "..." in p["name"])]
+        if truncated:
+            errors.append(f'{source["id"]}: nombres truncados sin corregir en posiciones {truncated}')
+            continue
+    
+        quality_warnings = []
+        for player in players:
+            if player["kind"] == "player" and not player.get("country"):
+                quality_warnings.append(f'País no indicado en el PDF oficial: posición {player["position"]} ({player["name"]})')
+    
+        items.append({
+            "id": source["id"], "tour": source["tour"],
+            "tournament": source["tournament"], "draw_type": "main",
+            "source_pdf": checked["file"], "draw_size": source["draw_size"],
+            "players": players,
+            "quality_warnings": quality_warnings,
+            "first_round_matches": [
+                {"match": i + 1, "player1_position": i * 2 + 1, "player2_position": i * 2 + 2}
+                for i in range(source["draw_size"] // 2)
+            ],
+        })
+    if errors:
+        raise SystemExit("No se publican cuadros incompletos o con nombres truncados sin resolver:\n" + "\n".join(errors))
+    OUT.write_text(
+        json.dumps({"season": registry.get("season"), "generated_at": status.get("generated_at"), "tournaments": items}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps({
+        "output": str(OUT.relative_to(ROOT)),
+        "tournaments": [{"id": item["id"], "tour": item["tour"], "players": len(item["players"]), "draw_size": item["draw_size"], "quality_warnings": len(item["quality_warnings"])} for item in items],
+    }, ensure_ascii=False))
+    
 
-    positions = {player["position"] for player in players}
-    missing = sorted(set(range(1, source["draw_size"] + 1)) - positions)
-    if missing:
-        errors.append(f'{source["id"]}: faltan posiciones {missing}')
-        continue
 
-    truncated = [p["position"] for p in players if p["kind"] == "player" and ("…" in p["name"] or "..." in p["name"])]
-    if truncated:
-        errors.append(f'{source["id"]}: nombres truncados sin corregir en posiciones {truncated}')
-        continue
-
-    quality_warnings = []
-    for player in players:
-        if player["kind"] == "player" and not player.get("country"):
-            quality_warnings.append(f'País no indicado en el PDF oficial: posición {player["position"]} ({player["name"]})')
-
-    items.append({
-        "id": source["id"], "tour": source["tour"],
-        "tournament": source["tournament"], "draw_type": "main",
-        "source_pdf": checked["file"], "draw_size": source["draw_size"],
-        "players": players,
-        "quality_warnings": quality_warnings,
-        "first_round_matches": [
-            {"match": i + 1, "player1_position": i * 2 + 1, "player2_position": i * 2 + 2}
-            for i in range(source["draw_size"] // 2)
-        ],
-    })
-if errors:
-    raise SystemExit("No se publican cuadros incompletos o con nombres truncados sin resolver:\n" + "\n".join(errors))
-OUT.write_text(
-    json.dumps({"season": registry.get("season"), "generated_at": status.get("generated_at"), "tournaments": items}, ensure_ascii=False, indent=2) + "\n",
-    encoding="utf-8",
-)
-print(json.dumps({
-    "output": str(OUT.relative_to(ROOT)),
-    "tournaments": [{"id": item["id"], "tour": item["tour"], "players": len(item["players"]), "draw_size": item["draw_size"], "quality_warnings": len(item["quality_warnings"])} for item in items],
-}, ensure_ascii=False))
+if __name__ == "__main__":
+    main()
