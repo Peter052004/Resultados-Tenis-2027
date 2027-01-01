@@ -1,421 +1,745 @@
 {
-  "generated_at": "2027-01-01",
-  "note": "Datos contrastados con los PDF oficiales descargados. Los resultados WTA Q1 se incluyen cuando aparecen impresos en el documento oficial.",
+  "season": 2027,
+  "generated_at": "2027-01-01T18:51:28.370963+00:00",
   "tournaments": [
-    {
-      "id": "brisbane-wta-qualifying-2027",
-      "tour": "WTA",
-      "tournament": "Brisbane International",
-      "draw_type": "qualifying",
-      "source": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf",
-      "draw_size": 24,
-      "rounds": [
-        "Q1",
-        "Q2"
-      ],
-      "players": [
-        {
-          "position": 1,
-          "name": "Maria Timofeeva",
-          "seed": 1,
-          "country": "UZB"
-        },
-        {
-          "position": 2,
-          "name": "Teodora Kostovic",
-          "country": "SRB"
-        },
-        {
-          "position": 3,
-          "name": "Jil Teichmann",
-          "country": "SUI"
-        },
-        {
-          "position": 4,
-          "name": "Katarzyna Kawa",
-          "seed": 8,
-          "country": "POL"
-        },
-        {
-          "position": 5,
-          "name": "Oleksandra Oliynykova",
-          "seed": 2,
-          "country": "UKR"
-        },
-        {
-          "position": 6,
-          "name": "Olivia Gadecki",
-          "wildcard": true,
-          "country": "AUS"
-        },
-        {
-          "position": 7,
-          "name": "Anastasiia Sobolieva",
-          "country": "UKR"
-        },
-        {
-          "position": 8,
-          "name": "Noma Noha Akugue",
-          "seed": 9,
-          "country": "GER"
-        },
-        {
-          "position": 9,
-          "name": "Polina Kudermetova",
-          "seed": 3,
-          "country": "UZB"
-        },
-        {
-          "position": 10,
-          "name": "Rebecca Sramkova",
-          "country": "SVK"
-        },
-        {
-          "position": 11,
-          "name": "Tahlia Kokkinis",
-          "wildcard": true,
-          "country": "AUS"
-        },
-        {
-          "position": 12,
-          "name": "Lucia Bronzetti",
-          "seed": 12,
-          "country": "ITA"
-        },
-        {
-          "position": 13,
-          "name": "Aliaksandra Sasnovich",
-          "seed": 4
-        },
-        {
-          "position": 14,
-          "name": "Maddison Inglis",
-          "country": "AUS"
-        },
-        {
-          "position": 15,
-          "name": "Lizette Cabrera",
-          "wildcard": true,
-          "country": "AUS"
-        },
-        {
-          "position": 16,
-          "name": "Kristina Liutova",
-          "seed": 7
-        },
-        {
-          "position": 17,
-          "name": "Shuai Zhang",
-          "seed": 5,
-          "country": "CHN"
-        },
-        {
-          "position": 18,
-          "name": "Storm Hunter",
-          "country": "AUS"
-        },
-        {
-          "position": 19,
-          "name": "Mia Wan",
-          "wildcard": true,
-          "country": "AUS"
-        },
-        {
-          "position": 20,
-          "name": "Elizara Yaneva",
-          "seed": 11,
-          "country": "BUL"
-        },
-        {
-          "position": 21,
-          "name": "Anastasia Zakharova",
-          "seed": 6
-        },
-        {
-          "position": 22,
-          "name": "Irina-Camelia Begu-Crivoi",
-          "country": "ROU"
-        },
-        {
-          "position": 23,
-          "name": "Jodie Burrage",
-          "country": "GBR"
-        },
-        {
-          "position": 24,
-          "name": "Kayla Day",
-          "seed": 10,
-          "country": "USA"
-        }
-      ],
-      "first_round_matches": [
-        {
-          "match": 1,
-          "player1_position": 1,
-          "player2_position": 2,
-          "winner_name": "Maria Timofeeva",
-          "score": "76(6) 76(4)"
-        },
-        {
-          "match": 2,
-          "player1_position": 3,
-          "player2_position": 4,
-          "winner_name": "Jil Teichmann",
-          "score": "64 64"
-        },
-        {
-          "match": 3,
-          "player1_position": 5,
-          "player2_position": 6,
-          "winner_name": "Olivia Gadecki",
-          "score": "62 60"
-        },
-        {
-          "match": 4,
-          "player1_position": 7,
-          "player2_position": 8,
-          "winner_name": "Noma Noha Akugue",
-          "score": "76(7) 62"
-        },
-        {
-          "match": 5,
-          "player1_position": 9,
-          "player2_position": 10,
-          "winner_name": "Rebecca Sramkova",
-          "score": "63 76(3)"
-        },
-        {
-          "match": 6,
-          "player1_position": 11,
-          "player2_position": 12,
-          "winner_name": "Lucia Bronzetti",
-          "score": "64 61"
-        },
-        {
-          "match": 7,
-          "player1_position": 13,
-          "player2_position": 14,
-          "winner_name": "Aliaksandra Sasnovich",
-          "score": "61 63"
-        },
-        {
-          "match": 8,
-          "player1_position": 15,
-          "player2_position": 16,
-          "winner_name": "Lizette Cabrera",
-          "score": "75 61"
-        },
-        {
-          "match": 9,
-          "player1_position": 17,
-          "player2_position": 18,
-          "winner_name": "Shuai Zhang",
-          "score": "63 63"
-        },
-        {
-          "match": 10,
-          "player1_position": 19,
-          "player2_position": 20,
-          "winner_name": "Elizara Yaneva",
-          "score": "61 76(4)"
-        },
-        {
-          "match": 11,
-          "player1_position": 21,
-          "player2_position": 22,
-          "winner_name": "Irina-Camelia Begu-Crivoi",
-          "score": "64 64"
-        },
-        {
-          "match": 12,
-          "player1_position": 23,
-          "player2_position": 24,
-          "winner_name": "Kayla Day",
-          "score": "67(8) 62 62"
-        }
-      ]
-    },
     {
       "id": "brisbane-atp-qualifying-2027",
       "tour": "ATP",
       "tournament": "Brisbane International",
       "draw_type": "qualifying",
-      "source": "https://www.protennislive.com/posting/2027/339/qs.pdf",
+      "source_pdf": "official-draws/brisbane-atp-qualifying-2027.pdf",
       "draw_size": 24,
-      "rounds": [
-        "Q1",
-        "Q2"
-      ],
       "players": [
         {
           "position": 1,
-          "name": "Ethan Quinn",
-          "country": "USA",
+          "name": "Quinn, Ethan",
           "seed": 1,
-          "wildcard": false
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 2,
-          "name": "Casey Hoole",
-          "country": "AUS",
+          "name": "Hoole, Casey",
           "seed": null,
-          "wildcard": true
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
         },
         {
           "position": 3,
-          "name": "Borna Gojo",
-          "country": "CRO",
+          "name": "Gojo, Borna",
           "seed": null,
-          "wildcard": false
+          "country": "CRO",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 4,
-          "name": "Otto Virtanen",
-          "country": "FIN",
+          "name": "Virtanen, Otto",
           "seed": 9,
-          "wildcard": false
+          "country": "FIN",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 5,
-          "name": "Zachary Svajda",
-          "country": "USA",
+          "name": "Svajda, Zachary",
           "seed": 2,
-          "wildcard": false
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 6,
-          "name": "Grigor Dimitrov",
-          "country": "BUL",
+          "name": "Dimitrov, Grigor",
           "seed": null,
-          "wildcard": false
+          "country": "BUL",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 7,
-          "name": "Dane Sweeny",
-          "country": "AUS",
+          "name": "Sweeny, Dane",
           "seed": null,
-          "wildcard": false
+          "country": "AUS",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 8,
-          "name": "Lloyd Harris",
-          "country": "RSA",
+          "name": "Harris, Lloyd",
           "seed": 10,
-          "wildcard": false
+          "country": "RSA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 9,
-          "name": "Titouan Droguet",
-          "country": "FRA",
+          "name": "Droguet, Titouan",
           "seed": 3,
-          "wildcard": false
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 10,
-          "name": "Philip Sekulic",
-          "country": "AUS",
+          "name": "Sekulic, Philip",
           "seed": null,
-          "wildcard": true
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
         },
         {
           "position": 11,
-          "name": "Sho Shimabukuro",
-          "country": "JPN",
+          "name": "Shimabukuro, Sho",
           "seed": null,
-          "wildcard": false
+          "country": "JPN",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 12,
-          "name": "Nishesh Basavareddy",
-          "country": "USA",
+          "name": "Basavareddy, Nish…",
           "seed": 11,
-          "wildcard": false
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 13,
-          "name": "Toby Samuel",
-          "country": "GBR",
+          "name": "Samuel, Toby",
           "seed": 4,
-          "wildcard": false
+          "country": "GBR",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 14,
-          "name": "Stefano Travaglia",
-          "country": "ITA",
+          "name": "Travaglia, Stefano",
           "seed": null,
-          "wildcard": false
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 15,
-          "name": "Cruz Hewitt",
-          "country": "AUS",
+          "name": "Hewitt, Cruz",
           "seed": null,
-          "wildcard": true
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
         },
         {
           "position": 16,
-          "name": "Yunchaokete Bu",
-          "country": "CHN",
+          "name": "Bu, Yunchaokete",
           "seed": 8,
-          "wildcard": false
+          "country": "CHN",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 17,
-          "name": "Jacob Fearnley",
-          "country": "GBR",
+          "name": "Fearnley, Jacob",
           "seed": 5,
-          "wildcard": false
+          "country": "GBR",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 18,
-          "name": "Alexandre Muller",
-          "country": "FRA",
+          "name": "Muller, Alexandre",
           "seed": null,
-          "wildcard": false
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 19,
-          "name": "Aidan Mayo",
-          "country": "USA",
+          "name": "Mayo, Aidan",
           "seed": null,
-          "wildcard": false
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 20,
-          "name": "Benjamin Bonzi",
-          "country": "FRA",
+          "name": "Bonzi, Benjamin",
           "seed": 7,
-          "wildcard": false
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 21,
-          "name": "Marco Trungelliti",
-          "country": "ARG",
+          "name": "Trungelliti, Marco",
           "seed": 6,
-          "wildcard": false
+          "country": "ARG",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 22,
-          "name": "Max Purcell",
-          "country": "AUS",
+          "name": "Purcell, Max",
           "seed": null,
-          "wildcard": true
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
         },
         {
           "position": 23,
-          "name": "Soonwoo Kwon",
-          "country": "KOR",
+          "name": "Kwon, Soonwoo",
           "seed": null,
-          "wildcard": false
+          "country": "KOR",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 24,
-          "name": "Henrique Rocha",
-          "country": "POR",
+          "name": "Rocha, Henrique",
           "seed": 12,
-          "wildcard": false
+          "country": "POR",
+          "entry": null,
+          "kind": "player"
         }
       ],
+      "quality_warnings": [
+        "Nombre posiblemente truncado en posición 12: Basavareddy, Nish…"
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24
+        }
+      ]
+    },
+    {
+      "id": "brisbane-wta-qualifying-2027",
+      "tour": "WTA",
+      "tournament": "Brisbane International",
+      "draw_type": "qualifying",
+      "source_pdf": "official-draws/brisbane-wta-qualifying-2027.pdf",
+      "draw_size": 24,
+      "players": [
+        {
+          "position": 1,
+          "name": "Timofeeva, Maria",
+          "seed": 1,
+          "country": "UZB",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 2,
+          "name": "Kostovic, Teodora",
+          "seed": null,
+          "country": "SRB",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 3,
+          "name": "Teichmann, Jil",
+          "seed": null,
+          "country": "SUI",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 4,
+          "name": "Kawa, Katarzyna",
+          "seed": 8,
+          "country": "POL",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 5,
+          "name": "Oliynykova, Oleksandra",
+          "seed": 2,
+          "country": "UKR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 6,
+          "name": "Gadecki, Olivia",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 7,
+          "name": "Sobolieva, Anastasiia",
+          "seed": null,
+          "country": "UKR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 8,
+          "name": "Noha Akugue, Noma",
+          "seed": 9,
+          "country": "GER",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 9,
+          "name": "Kudermetova, Polina",
+          "seed": 3,
+          "country": "UZB",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 10,
+          "name": "Sramkova, Rebecca",
+          "seed": null,
+          "country": "SVK",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 11,
+          "name": "Kokkinis, Tahlia",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 12,
+          "name": "Bronzetti, Lucia",
+          "seed": 12,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 13,
+          "name": "Sasnovich, Aliaksandra",
+          "seed": 4,
+          "country": null,
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 14,
+          "name": "Inglis, Maddison",
+          "seed": null,
+          "country": "AUS",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 15,
+          "name": "Cabrera, Lizette",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 16,
+          "name": "Liutova, Kristina",
+          "seed": 7,
+          "country": null,
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 17,
+          "name": "Zhang, Shuai",
+          "seed": 5,
+          "country": "CHN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 18,
+          "name": "Hunter, Storm",
+          "seed": null,
+          "country": "AUS",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 19,
+          "name": "Wan, Mia",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 20,
+          "name": "Yaneva, Elizara",
+          "seed": 11,
+          "country": "BUL",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 21,
+          "name": "Zakharova, Anastasia",
+          "seed": 6,
+          "country": null,
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 22,
+          "name": "Begu-Crivoi, Irina-Camelia",
+          "seed": null,
+          "country": "ROU",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 23,
+          "name": "Burrage, Jodie",
+          "seed": null,
+          "country": "GBR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 24,
+          "name": "Day, Kayla",
+          "seed": 10,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        }
+      ],
+      "quality_warnings": [
+        "País no indicado en el PDF oficial: posición 13 (Sasnovich, Aliaksandra)",
+        "País no indicado en el PDF oficial: posición 16 (Liutova, Kristina)",
+        "País no indicado en el PDF oficial: posición 21 (Zakharova, Anastasia)"
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24
+        }
+      ]
+    },
+    {
+      "id": "auckland-wta-qualifying-2027",
+      "tour": "WTA",
+      "tournament": "ASB Classic",
+      "draw_type": "qualifying",
+      "source_pdf": "official-draws/auckland-wta-qualifying-2027.pdf",
+      "draw_size": 24,
+      "players": [
+        {
+          "position": 1,
+          "name": "Pigato, Lisa",
+          "seed": 1,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 2,
+          "name": "Sorribes Tormo, Sara",
+          "seed": null,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 3,
+          "name": "Das, Aishi",
+          "seed": null,
+          "country": "NZL",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 4,
+          "name": "Knutson, Gabriela",
+          "seed": 11,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 5,
+          "name": "Grabher, Julia",
+          "seed": 2,
+          "country": "AUT",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 6,
+          "name": "Ku, Yeonwoo",
+          "seed": null,
+          "country": "KOR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 7,
+          "name": "Mandlik, Elizabeth",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 8,
+          "name": "Erjavec, Veronika",
+          "seed": 7,
+          "country": "SLO",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 9,
+          "name": "Selekhmeteva, Oksana",
+          "seed": 3,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 10,
+          "name": "Barry, Monique",
+          "seed": null,
+          "country": "NZL",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 11,
+          "name": "Dolehide, Caroline",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 12,
+          "name": "Aksu Kahraman, Ayla",
+          "seed": 8,
+          "country": "TUR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 13,
+          "name": "Stoiana, Mary",
+          "seed": 4,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 14,
+          "name": "Gorgodze, Ekaterine",
+          "seed": null,
+          "country": "GEO",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 15,
+          "name": "Friedsam, Anna-Lena",
+          "seed": null,
+          "country": "GER",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 16,
+          "name": "Siskova, Anna",
+          "seed": 10,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 17,
+          "name": "Maristany Zuleta De Reales,",
+          "seed": 5,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 18,
+          "name": "Tse, Elyse",
+          "seed": null,
+          "country": "NZL",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 19,
+          "name": "Burillo, Irene",
+          "seed": null,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 20,
+          "name": "Hontama, Mai",
+          "seed": 9,
+          "country": "JPN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 21,
+          "name": "Montgomery, Robin",
+          "seed": 6,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 22,
+          "name": "Podoroska, Nadia",
+          "seed": null,
+          "country": "ARG",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 23,
+          "name": "Mikulskyte, Justina",
+          "seed": null,
+          "country": "LTU",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 24,
+          "name": "Arango, Emiliana",
+          "seed": 12,
+          "country": "COL",
+          "entry": null,
+          "kind": "player"
+        }
+      ],
+      "quality_warnings": [],
       "first_round_matches": [
         {
           "match": 1,

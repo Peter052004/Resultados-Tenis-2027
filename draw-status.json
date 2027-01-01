@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T18:48:20.858744+00:00",
+  "generated_at": "2027-01-01T18:51:28.370963+00:00",
   "description": "Estado de descarga de las fuentes oficiales registradas. Disponible confirma PDF válido; la extracción se valida por separado.",
   "draws": [
     {
@@ -14,7 +14,7 @@
       "file": "official-draws/brisbane-atp-2027.pdf",
       "sha256": "1f9217765398c7703098592017361f20df54c0bebb0aa3d437c9baa586c8b910",
       "size_bytes": 109519,
-      "checked_at": "2027-01-01T18:48:20.405976+00:00",
+      "checked_at": "2027-01-01T18:51:27.974859+00:00",
       "error": null
     },
     {
@@ -29,7 +29,7 @@
       "file": "official-draws/brisbane-wta-2027.pdf",
       "sha256": "54c78a141aab1745bbb441b86281dd852f4078e1db431db014d334694f1bc93f",
       "size_bytes": 231186,
-      "checked_at": "2027-01-01T18:48:20.601681+00:00",
+      "checked_at": "2027-01-01T18:51:28.062374+00:00",
       "error": null
     },
     {
@@ -44,7 +44,7 @@
       "file": "official-draws/brisbane-atp-qualifying-2027.pdf",
       "sha256": "610c4966daed1d7c35bd030347540e5cf946844397010d195e8373412706f60c",
       "size_bytes": 105316,
-      "checked_at": "2027-01-01T18:48:20.660890+00:00",
+      "checked_at": "2027-01-01T18:51:28.112795+00:00",
       "error": null
     },
     {
@@ -59,7 +59,7 @@
       "file": "official-draws/brisbane-wta-qualifying-2027.pdf",
       "sha256": "7e4aae1b06a0b770680cf6e0f410b922ab5ea7c337dba33e9ea1e71fc903e2c6",
       "size_bytes": 224199,
-      "checked_at": "2027-01-01T18:48:20.729254+00:00",
+      "checked_at": "2027-01-01T18:51:28.167066+00:00",
       "error": null
     },
     {
@@ -74,7 +74,7 @@
       "file": null,
       "sha256": null,
       "size_bytes": 0,
-      "checked_at": "2027-01-01T18:48:20.729320+00:00",
+      "checked_at": "2027-01-01T18:51:28.167127+00:00",
       "error": "HTTP 404: The specified blob does not exist."
     },
     {
@@ -89,7 +89,7 @@
       "file": null,
       "sha256": null,
       "size_bytes": 0,
-      "checked_at": "2027-01-01T18:48:20.786931+00:00",
+      "checked_at": "2027-01-01T18:51:28.210664+00:00",
       "error": "HTTP 404: The specified blob does not exist."
     },
     {
@@ -104,8 +104,23 @@
       "file": null,
       "sha256": null,
       "size_bytes": 0,
-      "checked_at": "2027-01-01T18:48:20.823114+00:00",
+      "checked_at": "2027-01-01T18:51:28.252120+00:00",
       "error": "HTTP 404: The specified blob does not exist."
+    },
+    {
+      "id": "auckland-wta-qualifying-2027",
+      "tour": "WTA",
+      "tournament": "ASB Classic",
+      "draw_type": "qualifying",
+      "draw_size": 24,
+      "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/QS.pdf",
+      "available": true,
+      "status": "available",
+      "file": "official-draws/auckland-wta-qualifying-2027.pdf",
+      "sha256": "405bf7852228d4d1cdaab4db86a9cdb2910b7b80014490132dc885e7eb678b9b",
+      "size_bytes": 205996,
+      "checked_at": "2027-01-01T18:51:28.370940+00:00",
+      "error": null
     }
   ]
 }
