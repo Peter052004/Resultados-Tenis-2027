@@ -11,8 +11,7 @@
       "draw_size": 24,
       "rounds": [
         "Q1",
-        "Q2",
-        "Q3"
+        "Q2"
       ],
       "players": [
         {
