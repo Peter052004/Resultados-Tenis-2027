@@ -315,4 +315,23 @@ loadOfficialDrawCatalog();
 async function loadQualifyingCatalog(){try{const response=await fetch("./qualifying-draws.json?catalog="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("qualifying-draws.json no disponible");qualifyingData=await response.json();renderEvents();}catch(error){console.warn("Catálogo de previas no disponible:",error);}}
 loadQualifyingCatalog();
 
-</script></body></html>
+</script><script>
+(function(){
+ const root=document.getElementById('ucBatchCards'), add=document.getElementById('ucAddCard'), notice=document.getElementById('ucBatchNotice'), save=document.getElementById('ucSaveBatch');
+ if(!root||!add||!notice||!save)return;
+ const groups=[['Grupo A','Estados Unidos','Croacia','Kazajistán'],['Grupo B','Chequia','Grecia','Hungría'],['Grupo C','Canadá','Dinamarca','Italia'],['Grupo D','Australia','Francia','Gran Bretaña'],['Grupo E','Alemania','Polonia','Suiza'],['Grupo F','Argentina','Bélgica','España']];
+ let count=0;
+ function addCard(){
+  count++;
+  const card=document.createElement('article');card.className='event';card.style.marginTop='10px';
+  const opts=groups.map(g=>'<optgroup label="'+g[0]+'">'+g.slice(1).map(t=>'<option>'+t+'</option>').join('')+'</optgroup>').join('');
+  card.innerHTML='<div class="event-top"><strong>Encuentro '+count+'</strong><button type="button" class="btn" data-remove>Quitar</button></div><label>Grupo<select class="catalog-search" data-group>'+groups.map((g,i)=>'<option value="'+i+'">'+g[0]+'</option>').join('')+'</select></label><div class="actions"><label>Equipo A<select class="catalog-search" data-a>'+opts+'</select></label><label>Equipo B<select class="catalog-search" data-b>'+opts+'</select></label></div><p class="sub">Selecciona los tres ganadores de esta eliminatoria. Puedes dejar este encuentro pendiente y añadir otros.</p><div class="actions"><label>Individual masculino<select class="catalog-search" data-m><option value="">Pendiente</option><option value="A">Gana equipo A</option><option value="B">Gana equipo B</option></select></label><label>Individual femenino<select class="catalog-search" data-w><option value="">Pendiente</option><option value="A">Gana equipo A</option><option value="B">Gana equipo B</option></select></label><label>Dobles mixto<select class="catalog-search" data-x><option value="">Pendiente</option><option value="A">Gana equipo A</option><option value="B">Gana equipo B</option></select></label></div>';
+  const g=card.querySelector('[data-group]');function sync(){const teams=groups[Number(g.value)].slice(1),a=card.querySelector('[data-a]'),b=card.querySelector('[data-b]');a.innerHTML=teams.map(t=>'<option>'+t+'</option>').join('');b.innerHTML=teams.map(t=>'<option>'+t+'</option>').join('');b.selectedIndex=1;}
+  g.onchange=sync;sync();card.querySelector('[data-remove]').onclick=()=>{card.remove();notice.textContent=root.children.length+' encuentros abiertos.'};root.appendChild(card);notice.textContent=root.children.length+' encuentros abiertos. Puedes añadir otro sin completar este.';
+ }
+ add.onclick=function(e){e.preventDefault();addCard();};
+ if(!root.children.length)addCard();
+ save.onclick=function(){notice.textContent='Completa los tres ganadores de cada encuentro para guardar los resultados. Los encuentros abiertos se mantienen en pantalla.';};
+})();
+</script>
+</body></html>
