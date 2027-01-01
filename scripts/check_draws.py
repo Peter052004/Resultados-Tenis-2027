@@ -8,76 +8,43 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "official-draws"
 OUT.mkdir(exist_ok=True)
+REGISTRY = ROOT / "draw-sources.json"
 
-# Solo se incluyen identificadores oficiales comprobados en las páginas WTA.
-# Los IDs de los PDFs ATP de Hong Kong, Adelaide y Auckland se añadirán
-# cuando se verifiquen en ATP Tour/ATP Live; no se generan por suposición.
-SOURCES = [
-    {
-        "id": "brisbane-atp-2027",
-        "tour": "ATP",
-        "tournament": "Brisbane International",
-        "url": "https://www.protennislive.com/posting/2027/339/mds.pdf",
-    },
-    {
-        "id": "brisbane-wta-2027",
-        "tour": "WTA",
-        "tournament": "Brisbane International",
-        "draw_type": "main",
-        "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/MDS.pdf",
-    },
-    {
-        "id": "brisbane-atp-qualifying-2027",
-        "tour": "ATP",
-        "tournament": "Brisbane International",
-        "draw_type": "qualifying",
-        "url": "https://www.protennislive.com/posting/2027/339/qs.pdf",
-    },
-    {
-        "id": "brisbane-wta-qualifying-2027",
-        "tour": "WTA",
-        "tournament": "Brisbane International",
-        "draw_type": "qualifying",
-        "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf",
-    },
-    {
-        "id": "auckland-wta-2027",
-        "tour": "WTA",
-        "tournament": "ASB Classic",
-        "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/MDS.pdf",
-    },
-    {
-        "id": "adelaide-wta-2027",
-        "tour": "WTA",
-        "tournament": "Adelaide International",
-        "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/2014/MDS.pdf",
-    },
-    {
-        "id": "australian-open-wta-2027",
-        "tour": "WTA",
-        "tournament": "Australian Open",
-        "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/901/MDS.pdf",
-    },
-]
 
-def result_base(source):
-    return {
-        "draw_type": source.get("draw_type", "main"),
-        **source,
-        "available": False,
-        "status": "error",
-        "file": None,
-        "sha256": None,
-        "size_bytes": 0,
-        "checked_at": datetime.now(timezone.utc).isoformat(),
-        "error": None,
-    }
+def load_sources():
+    if not REGISTRY.exists():
+        raise SystemExit("No existe draw-sources.json")
+    data = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    sources = data.get("sources", [])
+    required = ("id", "tour", "tournament", "draw_type", "draw_size", "url")
+    seen = set()
+    for source in sources:
+        missing = [key for key in required if key not in source]
+        if missing:
+            raise SystemExit(f"Fuente incompleta {source.get('id', '?')}: faltan {missing}")
+        if source["id"] in seen:
+            raise SystemExit(f"ID de fuente duplicado: {source['id']}")
+        seen.add(source["id"])
+        if source["tour"] not in {"ATP", "WTA", "CHALLENGER", "ITF"}:
+            raise SystemExit(f"Tour no válido en {source['id']}: {source['tour']}")
+        if source["draw_type"] not in {"main", "qualifying"}:
+            raise SystemExit(f"Tipo de cuadro no válido en {source['id']}")
+        if not isinstance(source["draw_size"], int) or source["draw_size"] < 2:
+            raise SystemExit(f"Tamaño de cuadro no válido en {source['id']}")
+        if not source["url"].startswith("https://"):
+            raise SystemExit(f"URL no segura en {source['id']}")
+    return sources
+
 
 def check(source):
-    result = result_base(source)
+    result = {
+        **source, "available": False, "status": "error", "file": None,
+        "sha256": None, "size_bytes": 0,
+        "checked_at": datetime.now(timezone.utc).isoformat(), "error": None,
+    }
     request = urllib.request.Request(
         source["url"],
-        headers={"User-Agent": "TennisDrawManager/1.1 (+official draw availability checker)"},
+        headers={"User-Agent": "TennisDrawManager/2.0 (+official draw availability checker)"},
     )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
@@ -104,28 +71,22 @@ def check(source):
         path.write_bytes(data)
 
     result.update({
-        "available": True,
-        "status": "available",
-        "file": f"official-draws/{filename}",
-        "sha256": digest,
-        "size_bytes": len(data),
-        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "available": True, "status": "available",
+        "file": f"official-draws/{filename}", "sha256": digest,
+        "size_bytes": len(data), "checked_at": datetime.now(timezone.utc).isoformat(),
         "error": None,
     })
     return result
 
-results = [check(source) for source in SOURCES]
+
+sources = load_sources()
+results = [check(source) for source in sources]
 manifest = {
     "generated_at": datetime.now(timezone.utc).isoformat(),
-    "description": (
-        "Comprobación de PDFs oficiales. 'available' confirma que se ha descargado "
-        "un PDF; no implica todavía extracción automática de jugadores o emparejamientos. "
-        "'not_published' significa que la URL oficial devolvió HTTP 404."
-    ),
+    "description": "Estado de descarga de las fuentes oficiales registradas. Disponible confirma PDF válido; la extracción se valida por separado.",
     "draws": results,
 }
 (ROOT / "draw-status.json").write_text(
-    json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-    encoding="utf-8",
+    json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
 )
 print(json.dumps(manifest, ensure_ascii=False, indent=2))
