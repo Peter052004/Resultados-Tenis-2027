@@ -76,7 +76,7 @@
 </section>
 <section class="panel hidden" id="qualifyingView">
   <div class="catalog-head"><div><h2 id="qualifyingTitle">Fase previa</h2><p class="sub" id="qualifyingSubtitle">Cuadro oficial de clasificación.</p></div><span class="tag">QUALIFYING</span></div>
-  <div class="toolbar"><div class="tabs" id="qualifyingTabs"></div><div class="actions"><button class="btn" id="backMainDraw">← Cuadro principal</button><button class="btn" id="resetQualifying">Restablecer previa</button></div></div>
+  <div class="toolbar"><div class="tabs" id="qualifyingTabs"></div><div class="actions"><button class="btn" id="backMainDraw">← Cuadro principal</button><button class="btn" id="backAllTournaments">← Todos los torneos</button><button class="btn" id="resetQualifying">Restablecer previa</button></div></div>
   <div class="roundnav"><button class="btn" id="qualifyingPrev">← Anterior</button><span class="tag" id="qualifyingProgress">0 partidos decididos</span><button class="btn" id="qualifyingNext">Siguiente →</button></div>
   <div id="qualifyingMatches" class="matches"></div>
   <div id="qualifyingChampions"></div>
@@ -152,6 +152,7 @@ function renderQualifying(){
 }
 document.getElementById("showQualifyingWTA").onclick=()=>loadQualifying("WTA","brisbane-wta-qualifying-2027","Brisbane International");
 document.getElementById("showQualifyingATP").onclick=()=>loadQualifying("ATP","brisbane-atp-qualifying-2027","Brisbane International");
+document.getElementById("backAllTournaments").onclick=()=>showCatalog();
 document.getElementById("backMainDraw").onclick=()=>{if(qualifyingDrawId!=="brisbane-wta-qualifying-2027"&&qualifyingDrawId!=="brisbane-atp-qualifying-2027"){showCatalog();return;}document.getElementById("qualifyingView").classList.add("hidden");if(qualifyingTour==="WTA"){document.getElementById("bracketView").classList.remove("hidden");render()}else{document.getElementById("atpBracketView").classList.remove("hidden");renderATP()}};
 document.getElementById("qualifyingPrev").onclick=()=>{qualifyingCurrent=Math.max(0,qualifyingCurrent-1);saveQualifying();renderQualifying()};
 document.getElementById("qualifyingNext").onclick=()=>{qualifyingCurrent=Math.min(1,qualifyingCurrent+1);saveQualifying();renderQualifying()};
