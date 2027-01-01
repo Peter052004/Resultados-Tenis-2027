@@ -18,10 +18,18 @@
           "kind": "player"
         },
         {
-          "position": 3,
-          "name": "Collignon, Raphael",
+          "position": 2,
+          "name": "Vallejo, Adolfo Daniel",
           "seed": null,
-          "country": "BEL",
+          "country": "PAR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 3,
+          "name": "January — 10 January 2027 |",
+          "seed": null,
+          "country": "USD",
           "entry": null,
           "kind": "player"
         },
@@ -162,6 +170,14 @@
           "kind": "player"
         },
         {
+          "position": 21,
+          "name": "Diaz",
+          "seed": null,
+          "country": "ACO",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 22,
           "name": "Mannarino, Adrian",
           "seed": null,
@@ -170,10 +186,26 @@
           "kind": "player"
         },
         {
+          "position": 23,
+          "name": "Tirante, Thiago Agu…",
+          "seed": null,
+          "country": "ARG",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 24,
-          "name": "De Minaur, Alex",
+          "name": "De",
           "seed": 4,
-          "country": "AUS",
+          "country": "MIN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 25,
+          "name": "Nakashima, Brandon",
+          "seed": 5,
+          "country": "USA",
           "entry": null,
           "kind": "player"
         },
@@ -222,6 +254,14 @@
           "name": "Shapovalov, Denis",
           "seed": null,
           "country": "CAN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 32,
+          "name": "Medvedev, Daniil",
+          "seed": 2,
+          "country": null,
           "entry": null,
           "kind": "player"
         }
@@ -318,6 +358,14 @@
       "draw_size": 64,
       "players": [
         {
+          "position": 1,
+          "name": "Rybakina, Elena",
+          "seed": 1,
+          "country": "KAZ",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 2,
           "name": "Bye",
           "seed": null,
@@ -326,12 +374,124 @@
           "kind": "bye"
         },
         {
+          "position": 3,
+          "name": "Maria, Tatjana",
+          "seed": null,
+          "country": "GER",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 4,
+          "name": "Boulter, Katie",
+          "seed": null,
+          "country": "GBR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 5,
+          "name": "Stearns, Peyton",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 6,
+          "name": "Sonmez, Zeynep",
+          "seed": null,
+          "country": "TUR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 7,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 8,
+          "name": "Kalinskaya, Anna",
+          "seed": 15,
+          "country": null,
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 9,
+          "name": "Osaka, Naomi",
+          "seed": 9,
+          "country": "JPN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 10,
           "name": "Bye",
           "seed": null,
           "country": null,
           "entry": null,
           "kind": "bye"
+        },
+        {
+          "position": 11,
+          "name": "Li, Ann",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 12,
+          "name": "Samsonova, Liudmila",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 13,
+          "name": "Alexandrova, Ekaterina",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 14,
+          "name": "Bejlek, Sara",
+          "seed": null,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 15,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 16,
+          "name": "Kostyuk, Marta",
+          "seed": 7,
+          "country": "UKR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 17,
+          "name": "Sabalenka, Aryna",
+          "seed": 3,
+          "country": null,
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 18,
@@ -350,6 +510,54 @@
           "kind": "qualifier"
         },
         {
+          "position": 20,
+          "name": "Preston, Taylah",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 21,
+          "name": "Paolini, Jasmine",
+          "seed": null,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 22,
+          "name": "Kalinina, Anhelina",
+          "seed": null,
+          "country": "UKR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 23,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 24,
+          "name": "Bouzkova, Marie",
+          "seed": 13,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 25,
+          "name": "Zheng, Qinwen",
+          "seed": 11,
+          "country": "CHN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 26,
           "name": "Bye",
           "seed": null,
@@ -366,12 +574,52 @@
           "kind": "qualifier"
         },
         {
+          "position": 28,
+          "name": "Tagger, Lilli",
+          "seed": null,
+          "country": "AUT",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 29,
+          "name": "Starodubtseva, Yuliia",
+          "seed": null,
+          "country": "UKR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 30,
           "name": "Qualifier",
           "seed": null,
           "country": null,
           "entry": "Q",
           "kind": "qualifier"
+        },
+        {
+          "position": 31,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 32,
+          "name": "Shnaider, Diana",
+          "seed": 8,
+          "country": null,
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 33,
+          "name": "Swiatek, Iga",
+          "seed": 6,
+          "country": "POL",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 34,
@@ -382,12 +630,60 @@
           "kind": "bye"
         },
         {
+          "position": 35,
+          "name": "Potapova, Anastasia",
+          "seed": null,
+          "country": "AUT",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 36,
           "name": "Qualifier",
           "seed": null,
           "country": null,
           "entry": "Q",
           "kind": "qualifier"
+        },
+        {
+          "position": 37,
+          "name": "Bartunkova, Nikola",
+          "seed": null,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 38,
+          "name": "Frech, Magdalena",
+          "seed": null,
+          "country": "POL",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 39,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 40,
+          "name": "Fernandez, Leylah",
+          "seed": 10,
+          "country": "CAN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 41,
+          "name": "Ostapenko, Jelena",
+          "seed": 14,
+          "country": "LAT",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 42,
@@ -398,6 +694,30 @@
           "kind": "bye"
         },
         {
+          "position": 43,
+          "name": "Rakhimova, Kamilla",
+          "seed": null,
+          "country": "UZB",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 44,
+          "name": "Kasatkina, Daria",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 45,
+          "name": "Joint, Maya",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
           "position": 46,
           "name": "Qualifier",
           "seed": null,
@@ -406,12 +726,92 @@
           "kind": "qualifier"
         },
         {
+          "position": 47,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 48,
+          "name": "Pegula, Jessica",
+          "seed": 4,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 49,
+          "name": "Muchova, Karolina",
+          "seed": 5,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
           "position": 50,
           "name": "Bye",
           "seed": null,
           "country": null,
           "entry": null,
           "kind": "bye"
+        },
+        {
+          "position": 51,
+          "name": "Jones, Emerson",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 52,
+          "name": "Bucsa, Cristina",
+          "seed": null,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 53,
+          "name": "Parks, Alycia",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 54,
+          "name": "Ruse, Elena-Gabriela",
+          "seed": null,
+          "country": "ROU",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 55,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 56,
+          "name": "Anisimova, Amanda",
+          "seed": 12,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 57,
+          "name": "Navarro, Emma",
+          "seed": 16,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
         },
         {
           "position": 58,
@@ -428,6 +828,46 @@
           "country": null,
           "entry": "Q",
           "kind": "qualifier"
+        },
+        {
+          "position": 60,
+          "name": "Snigur, Daria",
+          "seed": null,
+          "country": "UKR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 61,
+          "name": "Krueger, Ashlyn",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 62,
+          "name": "Birrell, Kimberly",
+          "seed": null,
+          "country": "AUS",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 63,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 64,
+          "name": "Andreeva, Mirra",
+          "seed": 2,
+          "country": null,
+          "entry": null,
+          "kind": "player"
         }
       ],
       "first_round_matches": [
