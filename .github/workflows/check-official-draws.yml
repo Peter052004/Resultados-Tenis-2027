@@ -30,6 +30,10 @@ jobs:
         run: python scripts/build_main_draws.py
       - name: Validar integridad de los cuadros
         run: python scripts/validate_main_draws.py
+      - name: Construir cuadros de fase previa
+        run: python scripts/build_qualifying_draws.py
+      - name: Validar cuadros de fase previa
+        run: python scripts/validate_qualifying_draws.py
       - name: Guardar cambios detectados
         run: |
           git config user.name "github-actions[bot]"
