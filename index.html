@@ -106,6 +106,20 @@ async function loadQualifying(tour){
     Array.from({length:12},(_,i)=>({a:item.players.find(p=>p.position===i*2+1),b:item.players.find(p=>p.position===i*2+2),score:"",winner:null})),
     Array.from({length:6},()=>({a:null,b:null,score:"",winner:null}))
   ];
+  if(!saved && item.first_round_matches){
+    item.first_round_matches.forEach((official,i)=>{
+      const match=qualifyingRounds[0][i];
+      if(!match)return;
+      match.score=official.score||"";
+      if(official.winner_name){
+        match.winner=[match.a,match.b].find(p=>p&&p.name===official.winner_name)||null;
+        if(match.winner && qualifyingRounds[1][Math.floor(i/2)]){
+          const next=qualifyingRounds[1][Math.floor(i/2)];
+          if(i%2===0)next.a=match.winner;else next.b=match.winner;
+        }
+      }
+    });
+  }
   qualifyingCurrent=saved?.current||0;
   document.getElementById("catalogView").classList.add("hidden");
   document.getElementById("unavailableView").classList.add("hidden");
