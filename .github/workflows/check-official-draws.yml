@@ -24,6 +24,8 @@ jobs:
         run: pip install pymupdf
       - name: Extraer texto de los cuadros
         run: python scripts/extract_draws.py
+      - name: Probar extractor de cuadros
+        run: python -m unittest discover -s tests -v
       - name: Construir datos de cuadros principales
         run: python scripts/build_main_draws.py
       - name: Validar integridad de los cuadros
