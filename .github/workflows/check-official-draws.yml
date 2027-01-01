@@ -24,11 +24,13 @@ jobs:
         run: pip install pymupdf
       - name: Extraer texto de los cuadros
         run: python scripts/extract_draws.py
+      - name: Construir datos de cuadros principales
+        run: python scripts/build_main_draws.py
       - name: Guardar cambios detectados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add official-draws draw-status.json
+          git add official-draws draw-status.json main-draws.json
           if ! git diff --cached --quiet; then
             git commit -m "Actualizar comprobación de cuadros oficiales"
             git push
