@@ -68,6 +68,12 @@ def main():
             ],
         })
 
+    # Keep manually transcribed draws (provided source images) when rebuilding official catalogs.
+    manual_path = ROOT / "manual-draws.json"
+    if manual_path.exists():
+        manual_data = json.loads(manual_path.read_text(encoding="utf-8"))
+        items.extend(item for item in manual_data.get("tournaments", []) if item.get("draw_type") == "qualifying" and item.get("id") not in {existing.get("id") for existing in items})
+
     if errors:
         raise SystemExit("No se publican cuadros de previa incompletos:\n" + "\n".join(errors))
 
