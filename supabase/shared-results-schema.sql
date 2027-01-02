@@ -1,6 +1,6 @@
 -- Tennis Draw Manager 2027 · shared results
 -- Run this in Supabase SQL Editor AFTER creating your admin user.
--- Replace YOUR_SUPABASE_AUTH_USER_UUID below with the User UID shown in Authentication > Users.
+-- Replace c1eac213-c80a-422f-a397-c7ae538d1a61 below with the User UID shown in Authentication > Users.
 
 create table if not exists public.shared_results (
   id text primary key check (id = 'main'),
@@ -24,14 +24,14 @@ drop policy if exists "Only owner can insert shared tennis results" on public.sh
 create policy "Only owner can insert shared tennis results"
   on public.shared_results for insert
   to authenticated
-  with check (auth.uid() = 'YOUR_SUPABASE_AUTH_USER_UUID'::uuid);
+  with check (auth.uid() = 'c1eac213-c80a-422f-a397-c7ae538d1a61'::uuid);
 
 drop policy if exists "Only owner can update shared tennis results" on public.shared_results;
 create policy "Only owner can update shared tennis results"
   on public.shared_results for update
   to authenticated
-  using (auth.uid() = 'YOUR_SUPABASE_AUTH_USER_UUID'::uuid)
-  with check (auth.uid() = 'YOUR_SUPABASE_AUTH_USER_UUID'::uuid);
+  using (auth.uid() = 'c1eac213-c80a-422f-a397-c7ae538d1a61'::uuid)
+  with check (auth.uid() = 'c1eac213-c80a-422f-a397-c7ae538d1a61'::uuid);
 
 insert into public.shared_results (id, payload)
 values ('main', '{}'::jsonb)
