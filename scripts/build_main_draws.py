@@ -128,6 +128,12 @@ def main():
                 for i in range(source["draw_size"] // 2)
             ],
         })
+    # Keep manually transcribed draws (provided source images) when rebuilding official catalogs.
+    manual_path = ROOT / "manual-draws.json"
+    if manual_path.exists():
+        manual_data = json.loads(manual_path.read_text(encoding="utf-8"))
+        items.extend(item for item in manual_data.get("tournaments", []) if item.get("draw_type") == "main" and item.get("id") not in {existing.get("id") for existing in items})
+
     if errors:
         raise SystemExit("No se publican cuadros incompletos o con nombres truncados sin resolver:\n" + "\n".join(errors))
     OUT.write_text(
