@@ -1404,6 +1404,357 @@
           "player2_position": 32
         }
       ]
+    },
+    {
+      "id": "hong-kong-atp-2027",
+      "tour": "ATP",
+      "tournament": "Bank of China Hong Kong Tennis Open",
+      "draw_type": "main",
+      "source_pdf": null,
+      "draw_size": 32,
+      "players": [
+        {
+          "position": 1,
+          "name": "Ruud, Casper",
+          "seed": 1,
+          "country": "NOR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 2,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 3,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 4,
+          "name": "Kopriva, Vit",
+          "seed": null,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 5,
+          "name": "Wong, Coleman",
+          "seed": null,
+          "country": "HKG",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 6,
+          "name": "Landaluce, Martin",
+          "seed": null,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 7,
+          "name": "Atmane, Terence",
+          "seed": null,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 8,
+          "name": "Musetti, Lorenzo",
+          "seed": 6,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 9,
+          "name": "Khachanov, Karen",
+          "seed": 3,
+          "country": "RUS",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 10,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 11,
+          "name": "Korda, Sebastian",
+          "seed": null,
+          "country": "USA",
+          "entry": "PR",
+          "kind": "player"
+        },
+        {
+          "position": 12,
+          "name": "Van de Zandschulp, Botic",
+          "seed": null,
+          "country": "NED",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 13,
+          "name": "Kecmanovic, Miomir",
+          "seed": null,
+          "country": "SRB",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 14,
+          "name": "Munar, Jaume",
+          "seed": null,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 15,
+          "name": "Molcan, Alex",
+          "seed": null,
+          "country": "SVK",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 16,
+          "name": "Vacherot, Valentin",
+          "seed": 5,
+          "country": "MON",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 17,
+          "name": "Michelsen, Alex",
+          "seed": 8,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 18,
+          "name": "Griekspoor, Tallon",
+          "seed": null,
+          "country": "NED",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 19,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 20,
+          "name": "Bellucci, Mattia",
+          "seed": null,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 21,
+          "name": "Zhang, Zhizhen",
+          "seed": null,
+          "country": "CHN",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 22,
+          "name": "Shang, Juncheng",
+          "seed": null,
+          "country": "CHN",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 23,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 24,
+          "name": "Bublik, Alexander",
+          "seed": 4,
+          "country": "KAZ",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 25,
+          "name": "Van Assche, Luca",
+          "seed": 7,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 26,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 27,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "qualifier"
+        },
+        {
+          "position": 28,
+          "name": "Gea, Arthur",
+          "seed": null,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 29,
+          "name": "Bergs, Zizou",
+          "seed": null,
+          "country": "BEL",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 30,
+          "name": "Safiullin, Roman",
+          "seed": null,
+          "country": "RUS",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 31,
+          "name": "Bye",
+          "seed": null,
+          "country": null,
+          "entry": null,
+          "kind": "bye"
+        },
+        {
+          "position": 32,
+          "name": "Rublev, Andrey",
+          "seed": 2,
+          "country": "RUS",
+          "entry": null,
+          "kind": "player"
+        }
+      ],
+      "quality_warnings": [
+        "Cuadro transcrito manualmente de la imagen facilitada; nacionalidades normalizadas y deben contrastarse con la ficha oficial."
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24
+        },
+        {
+          "match": 13,
+          "player1_position": 25,
+          "player2_position": 26
+        },
+        {
+          "match": 14,
+          "player1_position": 27,
+          "player2_position": 28
+        },
+        {
+          "match": 15,
+          "player1_position": 29,
+          "player2_position": 30
+        },
+        {
+          "match": 16,
+          "player1_position": 31,
+          "player2_position": 32
+        }
+      ]
     }
   ]
 }
