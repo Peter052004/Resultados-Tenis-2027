@@ -128,7 +128,7 @@ document.getElementById('atpPrev').onclick=()=>{atpCurrent=Math.max(0,atpCurrent
 
 // Gestor independiente de cuadros de fase previa (qualifying).
 let qualifyingData=null, qualifyingRounds=[], qualifyingCurrent=0, qualifyingTour="WTA", qualifyingDrawId="", qualifyingEventName="";
-async function loadQualifying(tour, drawId, eventName){const route={eventId:tour==='ATP'?'atp-1':'wta-brisbane',draw:'qualifying'};sessionStorage.setItem('current_view_tennis',JSON.stringify(route));localStorage.setItem('current_view_tennis',JSON.stringify(route));
+async function loadQualifying(tour, drawId, eventName){const route={eventId:drawId==="hong-kong-atp-qualifying-2027"?"atp-2":tour==='ATP'?'atp-1':'wta-brisbane',draw:'qualifying'};sessionStorage.setItem('current_view_tennis',JSON.stringify(route));localStorage.setItem('current_view_tennis',JSON.stringify(route));
   qualifyingTour=tour; qualifyingDrawId=drawId||("brisbane-"+tour.toLowerCase()+"-qualifying-2027"); qualifyingEventName=eventName||"Brisbane International";
   if(!qualifyingData){try{const response=await fetch("./qualifying-draws.json?updated="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("No se pudo cargar qualifying-draws.json");qualifyingData=await response.json();}catch(e){alert("No se pudo cargar el cuadro de la previa. Comprueba que la web está actualizada.");return;}}
   const item=qualifyingData.tournaments.find(x=>x.tour===tour&&x.id===qualifyingDrawId); if(!item){alert("El cuadro oficial de la previa "+tour+" todavía no está disponible.");return;}
