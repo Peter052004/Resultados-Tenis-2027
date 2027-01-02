@@ -1,6 +1,6 @@
 {
   "season": 2027,
-  "generated_at": "2027-01-01T23:42:30.655455+00:00",
+  "generated_at": "2027-01-02T06:25:23.473047+00:00",
   "tournaments": [
     {
       "id": "brisbane-atp-qualifying-2027",
@@ -572,9 +572,9 @@
         },
         {
           "position": 4,
-          "name": "Knutson, Gabriela",
-          "seed": 11,
-          "country": "CZE",
+          "name": "Alt Jakupovic, Dalila",
+          "seed": null,
+          "country": "SLO",
           "entry": null,
           "kind": "player"
         },

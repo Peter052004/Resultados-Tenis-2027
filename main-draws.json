@@ -1,6 +1,6 @@
 {
   "season": 2027,
-  "generated_at": "2027-01-01T23:42:30.655455+00:00",
+  "generated_at": "2027-01-02T06:25:23.473047+00:00",
   "tournaments": [
     {
       "id": "brisbane-atp-2027",
@@ -36,27 +36,27 @@
         },
         {
           "position": 4,
-          "name": "Qualifier",
+          "name": "Alternate / Qualifier",
           "seed": null,
           "country": null,
           "entry": null,
-          "kind": "qualifier"
+          "kind": "player"
         },
         {
           "position": 5,
-          "name": "Qualifier",
+          "name": "Alternate / Qualifier",
           "seed": null,
           "country": null,
           "entry": null,
-          "kind": "qualifier"
+          "kind": "player"
         },
         {
           "position": 6,
-          "name": "Qualifier",
+          "name": "Alternate / Qualifier",
           "seed": null,
           "country": null,
           "entry": null,
-          "kind": "qualifier"
+          "kind": "player"
         },
         {
           "position": 7,
@@ -148,19 +148,19 @@
         },
         {
           "position": 18,
-          "name": "Qualifier",
+          "name": "Alternate / Qualifier",
           "seed": null,
           "country": null,
           "entry": null,
-          "kind": "qualifier"
+          "kind": "player"
         },
         {
           "position": 19,
-          "name": "Qualifier",
+          "name": "Alternate / Qualifier",
           "seed": null,
           "country": null,
           "entry": null,
-          "kind": "qualifier"
+          "kind": "player"
         },
         {
           "position": 20,
@@ -240,19 +240,19 @@
         },
         {
           "position": 29,
-          "name": "Norrie, Cameron",
+          "name": "Alternate / Qualifier",
           "seed": null,
-          "country": "GBR",
+          "country": null,
           "entry": null,
           "kind": "player"
         },
         {
           "position": 30,
-          "name": "Qualifier",
+          "name": "Alternate / Qualifier",
           "seed": null,
           "country": null,
           "entry": null,
-          "kind": "qualifier"
+          "kind": "player"
         },
         {
           "position": 31,
@@ -272,6 +272,13 @@
         }
       ],
       "quality_warnings": [
+        "País no indicado en el PDF oficial: posición 4 (Alternate / Qualifier)",
+        "País no indicado en el PDF oficial: posición 5 (Alternate / Qualifier)",
+        "País no indicado en el PDF oficial: posición 6 (Alternate / Qualifier)",
+        "País no indicado en el PDF oficial: posición 18 (Alternate / Qualifier)",
+        "País no indicado en el PDF oficial: posición 19 (Alternate / Qualifier)",
+        "País no indicado en el PDF oficial: posición 29 (Alternate / Qualifier)",
+        "País no indicado en el PDF oficial: posición 30 (Alternate / Qualifier)",
         "País no indicado en el PDF oficial: posición 32 (Medvedev, Daniil)"
       ],
       "first_round_matches": [
@@ -1046,6 +1053,355 @@
           "match": 32,
           "player1_position": 63,
           "player2_position": 64
+        }
+      ]
+    },
+    {
+      "id": "auckland-wta-2027",
+      "tour": "WTA",
+      "tournament": "ASB Classic",
+      "draw_type": "main",
+      "source_pdf": "official-draws/auckland-wta-2027.pdf",
+      "draw_size": 32,
+      "players": [
+        {
+          "position": 1,
+          "name": "Svitolina, Elina",
+          "seed": 1,
+          "country": "UKR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 2,
+          "name": "Andreescu, Bianca",
+          "seed": null,
+          "country": "CAN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 3,
+          "name": "Charaeva, Alina",
+          "seed": null,
+          "country": "ARM",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 4,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 5,
+          "name": "Stephens, Sloane",
+          "seed": null,
+          "country": "USA",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 6,
+          "name": "Blinkova, Anna",
+          "seed": null,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 7,
+          "name": "Quevedo, Kaitlin",
+          "seed": null,
+          "country": "ESP",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 8,
+          "name": "Tararudee, Lanlana",
+          "seed": 8,
+          "country": "THA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 9,
+          "name": "Wang, Xinyu",
+          "seed": 4,
+          "country": "CHN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 10,
+          "name": "Pareja, Julieta",
+          "seed": null,
+          "country": "USA",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 11,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 12,
+          "name": "Ivanov, Valentina",
+          "seed": null,
+          "country": "NZL",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 13,
+          "name": "Kraus, Sinja",
+          "seed": null,
+          "country": "AUT",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 14,
+          "name": "Vidmanova, Darja",
+          "seed": null,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 15,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 16,
+          "name": "Kartal, Sonay",
+          "seed": 6,
+          "country": "GBR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 17,
+          "name": "Tjen, Janice",
+          "seed": 7,
+          "country": "INA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 18,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 19,
+          "name": "Mcnally, Caty",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 20,
+          "name": "Osorio, Camila",
+          "seed": null,
+          "country": "COL",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 21,
+          "name": "Ruzic, Antonia",
+          "seed": null,
+          "country": "CRO",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 22,
+          "name": "Valentova, Tereza",
+          "seed": null,
+          "country": "CZE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 23,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 24,
+          "name": "Eala, Alexandra",
+          "seed": 3,
+          "country": "PHI",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 25,
+          "name": "Linette, Magda",
+          "seed": 5,
+          "country": "POL",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 26,
+          "name": "Wang, Xiyu",
+          "seed": null,
+          "country": "CHN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 27,
+          "name": "Qualifier",
+          "seed": null,
+          "country": null,
+          "entry": "Q",
+          "kind": "qualifier"
+        },
+        {
+          "position": 28,
+          "name": "Dart, Harriet",
+          "seed": null,
+          "country": "GBR",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 29,
+          "name": "Volynets, Katie",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 30,
+          "name": "Kenin, Sofa",
+          "seed": null,
+          "country": "USA",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 31,
+          "name": "Liu, Claire",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 32,
+          "name": "Jovic, Iva",
+          "seed": 2,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        }
+      ],
+      "quality_warnings": [],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        },
+        {
+          "match": 9,
+          "player1_position": 17,
+          "player2_position": 18
+        },
+        {
+          "match": 10,
+          "player1_position": 19,
+          "player2_position": 20
+        },
+        {
+          "match": 11,
+          "player1_position": 21,
+          "player2_position": 22
+        },
+        {
+          "match": 12,
+          "player1_position": 23,
+          "player2_position": 24
+        },
+        {
+          "match": 13,
+          "player1_position": 25,
+          "player2_position": 26
+        },
+        {
+          "match": 14,
+          "player1_position": 27,
+          "player2_position": 28
+        },
+        {
+          "match": 15,
+          "player1_position": 29,
+          "player2_position": 30
+        },
+        {
+          "match": 16,
+          "player1_position": 31,
+          "player2_position": 32
         }
       ]
     }
