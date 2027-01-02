@@ -471,11 +471,11 @@ Promise.all([loadOfficialDrawCatalog(),loadQualifyingCatalog()]).then(()=>restor
    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("tdm_"))localResults[k]=localStorage.getItem(k);}
    Object.assign(remotePayload,localResults);
    await writeRemote();
-   document.body.classList.add("admin-mode");logout.classList.remove("hidden");password.value="";say("Sesión iniciada. Tus resultados de este dispositivo ya están publicados para todos.");
+   document.body.classList.add("admin-mode");login.style.display="none";email.style.display="none";password.style.display="none";logout.classList.remove("hidden");logout.style.display="block";password.value="";say("Sesión iniciada. Tus resultados de este dispositivo ya están publicados para todos.");
   }catch(error){say("No se pudo iniciar sesión: "+error.message)}finally{login.disabled=false}
  };
- logout.onclick=()=>{accessToken="";window.tdmIsAdmin=()=>false;document.body.classList.remove("admin-mode");sessionStorage.removeItem("tdm_admin_access_token");logout.classList.add("hidden");say("Sesión cerrada. La web seguirá mostrando los resultados compartidos.")};
- if(accessToken){logout.classList.remove("hidden");document.body.classList.add("admin-mode");}
+ logout.onclick=()=>{accessToken="";window.tdmIsAdmin=()=>false;document.body.classList.remove("admin-mode");sessionStorage.removeItem("tdm_admin_access_token");login.style.display="";email.style.display="";password.style.display="";logout.classList.add("hidden");logout.style.display="";say("Sesión cerrada. La web seguirá mostrando los resultados compartidos.")};
+ if(accessToken){document.body.classList.add("admin-mode");login.style.display="none";email.style.display="none";password.style.display="none";logout.classList.remove("hidden");logout.style.display="block";}
  const hydration=hydrate();
 })();
 </script>
