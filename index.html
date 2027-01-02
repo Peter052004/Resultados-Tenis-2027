@@ -401,7 +401,7 @@ Promise.all([loadOfficialDrawCatalog(),loadQualifyingCatalog()]).then(()=>restor
  const SUPABASE_KEY="sb_publishable_m1sBq9z2JBp7NNE-o_kRrQ_xZzwDo0_";
  const TABLE=SUPABASE_URL+"/rest/v1/shared_results";
  const AUTH=SUPABASE_URL+"/auth/v1/token?grant_type=password";
- const status=document.getElementById("sharedStatus"),login=document.getElementById("sharedLogin"),logout=document.getElementById("sharedLogout");
+ const status=document.getElementById("sharedStatus"),login=document.getElementById("sharedLogin"),logout=document.getElementById("sharedLogout"),loginBox=document.getElementById("sharedLoginBox");
  const email=document.getElementById("sharedEmail"),password=document.getElementById("sharedPassword");
  const originalSet=Storage.prototype.setItem;
  let remotePayload={}, accessToken=sessionStorage.getItem("tdm_admin_access_token")||"", saveQueue=Promise.resolve(), ready=false;
@@ -471,11 +471,11 @@ Promise.all([loadOfficialDrawCatalog(),loadQualifyingCatalog()]).then(()=>restor
    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("tdm_"))localResults[k]=localStorage.getItem(k);}
    Object.assign(remotePayload,localResults);
    await writeRemote();
-   logout.classList.remove("hidden");password.value="";say("Sesión iniciada. Tus resultados de este dispositivo ya están publicados para todos.");
+   loginBox.classList.add("hidden");logout.classList.remove("hidden");password.value="";say("Sesión iniciada. Tus resultados de este dispositivo ya están publicados para todos.");
   }catch(error){say("No se pudo iniciar sesión: "+error.message)}finally{login.disabled=false}
  };
- logout.onclick=()=>{accessToken="";window.tdmIsAdmin=()=>false;document.body.classList.remove("admin-mode");sessionStorage.removeItem("tdm_admin_access_token");logout.classList.add("hidden");say("Sesión cerrada. La web seguirá mostrando los resultados compartidos.")};
- if(accessToken){logout.classList.remove("hidden");document.body.classList.add("admin-mode");}
+ logout.onclick=()=>{accessToken="";window.tdmIsAdmin=()=>false;document.body.classList.remove("admin-mode");sessionStorage.removeItem("tdm_admin_access_token");logout.classList.add("hidden");loginBox.classList.remove("hidden");say("Sesión cerrada. La web seguirá mostrando los resultados compartidos.")};
+ if(accessToken){loginBox.classList.add("hidden");logout.classList.remove("hidden");document.body.classList.add("admin-mode");}
  const hydration=hydrate();
 })();
 </script>
