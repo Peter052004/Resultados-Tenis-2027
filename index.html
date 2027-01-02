@@ -259,7 +259,7 @@ function findOfficialDrawForEvent(ev){
   d.draw_type==="main" &&
   (expectedId ? d.id===expectedId : d.tour===ev.circuit && normalizedTournamentName(d.tournament)===normalizedTournamentName(ev.name)) &&
   Array.isArray(d.players) && d.players.length>0 &&
-  d.players.length===Number(d.draw_size)
+  d.players.length===Number(d.bracket_size||d.draw_size)
  )||null;
 }
 function buildUniversalRounds(draw,saved){const slots=draw.players.slice().sort((a,b)=>a.position-b.position).map(officialPlayerToSlot);const count=slots.length;const depth=Math.log2(count);if(!Number.isInteger(depth)||count<2)return null;const previous=saved?.rounds||[];const built=[Array.from({length:count/2},(_,i)=>({a:slots[2*i],b:slots[2*i+1],score:previous[0]?.[i]?.score||"",winner:null}))];for(let r=1;r<depth;r++)built.push(Array.from({length:count/Math.pow(2,r+1)},(_,i)=>({a:null,b:null,score:previous[r]?.[i]?.score||"",winner:null})));for(let r=0;r<depth;r++)built[r].forEach((m,i)=>{const old=previous[r]?.[i];if(m.a?.n==="BYE")m.winner=m.b;else if(m.b?.n==="BYE")m.winner=m.a;if(old?.winner){const side=old.a&&old.winner.n===old.a.n?"a":old.b&&old.winner.n===old.b.n?"b":null;if(side&&m[side]&&m[side].n!=="BYE")m.winner=m[side];}if(m.winner&&r<depth-1){const next=built[r+1][Math.floor(i/2)];if(i%2===0)next.a=m.winner;else next.b=m.winner;}});return built;}
