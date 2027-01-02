@@ -448,12 +448,17 @@ loadQualifyingCatalog();
    const response=await fetch(AUTH,{method:"POST",headers:headers(),body:JSON.stringify({email:email.value.trim(),password:password.value})});
    const data=await response.json();if(!response.ok)throw new Error(data.msg||data.message||"Credenciales no válidas");
    accessToken=data.access_token;sessionStorage.setItem("tdm_admin_access_token",accessToken);
-   logout.classList.remove("hidden");password.value="";say("Sesión de administrador iniciada. Ya puedes guardar resultados para todos.");
+   await hydration;
+   const localResults={};
+   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("tdm_"))localResults[k]=localStorage.getItem(k);}
+   Object.assign(remotePayload,localResults);
+   await writeRemote();
+   logout.classList.remove("hidden");password.value="";say("Sesión iniciada. Tus resultados de este dispositivo ya están publicados para todos.");
   }catch(error){say("No se pudo iniciar sesión: "+error.message)}finally{login.disabled=false}
  };
  logout.onclick=()=>{accessToken="";sessionStorage.removeItem("tdm_admin_access_token");logout.classList.add("hidden");say("Sesión cerrada. La web seguirá mostrando los resultados compartidos.")};
  if(accessToken)logout.classList.remove("hidden");
- hydrate();
+ const hydration=hydrate();
 })();
 </script>
 </body></html>
