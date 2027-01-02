@@ -802,6 +802,189 @@
           "player2_position": 24
         }
       ]
+    },
+    {
+      "id": "hong-kong-atp-qualifying-2027",
+      "tour": "ATP",
+      "tournament": "Bank of China Hong Kong Tennis Open",
+      "draw_type": "qualifying",
+      "source_pdf": null,
+      "draw_size": 16,
+      "players": [
+        {
+          "position": 1,
+          "name": "Burruchaga, Roman Andres",
+          "seed": 1,
+          "country": "ARG",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 2,
+          "name": "Dietrich, Dylan",
+          "seed": null,
+          "country": "SUI",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 3,
+          "name": "O'Connell, Christopher",
+          "seed": null,
+          "country": "AUS",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 4,
+          "name": "Chidekh, Clement",
+          "seed": 8,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 5,
+          "name": "Kovacevic, Aleksandar",
+          "seed": 2,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 6,
+          "name": "Sakellaridis, Stefanos",
+          "seed": null,
+          "country": "GRE",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 7,
+          "name": "Thompson, Kai",
+          "seed": null,
+          "country": "AUS",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 8,
+          "name": "Zheng, Michael",
+          "seed": 6,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 9,
+          "name": "Jacquet, Kyrian",
+          "seed": 3,
+          "country": "FRA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 10,
+          "name": "Passaro, Francesco",
+          "seed": null,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 11,
+          "name": "Boogaard, Thijs",
+          "seed": null,
+          "country": "NED",
+          "entry": "WC",
+          "kind": "player"
+        },
+        {
+          "position": 12,
+          "name": "Giron, Marcos",
+          "seed": 5,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 13,
+          "name": "Brooksby, Jenson",
+          "seed": 4,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 14,
+          "name": "Mmoh, Michael",
+          "seed": null,
+          "country": "USA",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 15,
+          "name": "Sakamoto, Rei",
+          "seed": null,
+          "country": "JPN",
+          "entry": null,
+          "kind": "player"
+        },
+        {
+          "position": 16,
+          "name": "Sonego, Lorenzo",
+          "seed": 7,
+          "country": "ITA",
+          "entry": null,
+          "kind": "player"
+        }
+      ],
+      "quality_warnings": [
+        "Cuadro transcrito manualmente de la imagen facilitada; nacionalidades normalizadas y deben contrastarse con la ficha oficial."
+      ],
+      "first_round_matches": [
+        {
+          "match": 1,
+          "player1_position": 1,
+          "player2_position": 2
+        },
+        {
+          "match": 2,
+          "player1_position": 3,
+          "player2_position": 4
+        },
+        {
+          "match": 3,
+          "player1_position": 5,
+          "player2_position": 6
+        },
+        {
+          "match": 4,
+          "player1_position": 7,
+          "player2_position": 8
+        },
+        {
+          "match": 5,
+          "player1_position": 9,
+          "player2_position": 10
+        },
+        {
+          "match": 6,
+          "player1_position": 11,
+          "player2_position": 12
+        },
+        {
+          "match": 7,
+          "player1_position": 13,
+          "player2_position": 14
+        },
+        {
+          "match": 8,
+          "player1_position": 15,
+          "player2_position": 16
+        }
+      ]
     }
   ]
 }
