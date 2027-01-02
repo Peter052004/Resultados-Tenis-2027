@@ -7,6 +7,15 @@
 @media(max-width:720px){.summary{grid-template-columns:repeat(2,1fr)}.drawgrid{grid-template-columns:1fr}.matches{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.toolbar{align-items:start;flex-direction:column}}
 </style></head><body>
 <header class="top"><div class="topin"><div class="brand">TENNIS DRAW MANAGER</div><div class="head"><div><h1>Temporada 2027</h1><p>ATP · WTA · Challenger · ITF — calendario y cuadros</p></div><span class="pill">CALENDARIO ANUAL · 2027</span></div></div></header>
+<section class="panel" id="sharedAdmin" style="margin-top:14px;padding:12px 16px">
+  <div class="catalog-head"><div><strong>Resultados compartidos</strong><p class="sub" id="sharedStatus" style="margin:3px 0 0">Cargando resultados compartidos…</p></div><button class="btn" id="sharedLoginToggle" type="button">Acceso administrador</button></div>
+  <div id="sharedLoginBox" class="actions hidden" style="margin-top:10px">
+    <input id="sharedEmail" type="email" autocomplete="username" placeholder="Correo del administrador" style="border:1px solid var(--line);border-radius:8px;padding:9px;min-width:220px">
+    <input id="sharedPassword" type="password" autocomplete="current-password" placeholder="Contraseña" style="border:1px solid var(--line);border-radius:8px;padding:9px;min-width:180px">
+    <button class="btn primary" id="sharedLogin" type="button">Iniciar sesión</button>
+    <button class="btn hidden" id="sharedLogout" type="button">Cerrar sesión</button>
+  </div>
+</section>
 <main class="wrap">
 
 <section class="panel" id="catalogView">
@@ -379,6 +388,70 @@ loadQualifyingCatalog();
  root.onclick=e=>{const b=e.target.closest('[data-del]');if(b){cards.splice(Number(b.dataset.del),1);renderCards()}};
  save.onclick=()=>{const complete=cards.filter(c=>c.a&&c.b&&c.a!==c.b&&c.ma&&c.mb&&c.wa&&c.wb&&c.mma&&c.mwa&&c.mmb&&c.mwb&&c.mw&&c.ww&&c.mxw);if(!complete.length){notice.textContent='Completa los jugadores y ganadores de al menos un encuentro.';return;}const rows=read();complete.forEach(c=>{const wins=[c.mw,c.ww,c.mxw].filter(x=>x==='A').length,item={stage:'G'+c.g,a:c.a,b:c.b,winner:wins>=2?c.a:c.b,scoreA:wins,scoreB:3-wins,matches:[{type:'Individual masculino',playersA:[c.ma],playersB:[c.mb],winner:c.mw},{type:'Individual femenino',playersA:[c.wa],playersB:[c.wb],winner:c.ww},{type:'Dobles mixto',playersA:[c.mma,c.mwa],playersB:[c.mmb,c.mwb],winner:c.mxw}]};const ix=rows.findIndex(r=>r.stage===item.stage&&((r.a===item.a&&r.b===item.b)||(r.a===item.b&&r.b===item.a)));if(ix>=0)rows[ix]=item;else rows.push(item)});localStorage.setItem(key,JSON.stringify(rows));cards=cards.filter(c=>!complete.includes(c));renderCards();standings();renderSavedResults();notice.textContent=complete.length+' encuentro(s) guardado(s); clasificaciones actualizadas.'};
  if(!cards.length)cards.push({g:'A'});renderCards();standings();renderSavedResults();
+})();
+</script>
+
+<script>
+(function(){
+ const SUPABASE_URL="https://rbjsfacauqzxjowyzlpf.supabase.co";
+ const SUPABASE_KEY="sb_publishable_m1sBq9z2JBp7NNE-o_kRrQ_xZzwDo0_";
+ const TABLE=SUPABASE_URL+"/rest/v1/shared_results";
+ const AUTH=SUPABASE_URL+"/auth/v1/token?grant_type=password";
+ const status=document.getElementById("sharedStatus"),box=document.getElementById("sharedLoginBox");
+ const toggle=document.getElementById("sharedLoginToggle"),login=document.getElementById("sharedLogin"),logout=document.getElementById("sharedLogout");
+ const email=document.getElementById("sharedEmail"),password=document.getElementById("sharedPassword");
+ const originalSet=Storage.prototype.setItem;
+ let remotePayload={}, accessToken=sessionStorage.getItem("tdm_admin_access_token")||"", saveQueue=Promise.resolve(), ready=false;
+ function say(message){if(status)status.textContent=message}
+ function headers(token){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+(token||SUPABASE_KEY),"Content-Type":"application/json"}}
+ async function readRemote(){
+  const response=await fetch(TABLE+"?id=eq.main&select=payload",{headers:headers(),cache:"no-store"});
+  if(!response.ok)throw new Error("No se pudieron leer los resultados compartidos ("+response.status+")");
+  const rows=await response.json();return rows[0]?.payload||{};
+ }
+ async function writeRemote(){
+  if(!accessToken||!ready)return;
+  const payload={...remotePayload};
+  const response=await fetch(TABLE+"?id=eq.main",{method:"PATCH",headers:{...headers(accessToken),"Prefer":"return=minimal"},body:JSON.stringify({payload,updated_at:new Date().toISOString(),updated_by:"c1eac213-c80a-422f-a397-c7ae538d1a61"})});
+  if(!response.ok){const detail=await response.text();throw new Error("No se pudo publicar el cambio ("+response.status+"): "+detail)}
+ }
+ window.tdmQueueRemoteSave=function(key,value){
+  if(!ready)return;
+  remotePayload[key]=value;
+  if(!accessToken)return;
+  saveQueue=saveQueue.then(writeRemote).then(()=>say("Sincronizado: los cambios ya están publicados para todos.")).catch(error=>{console.error(error);say("Error al compartir: "+error.message)});
+ };
+ Storage.prototype.setItem=function(key,value){
+  originalSet.call(this,key,value);
+  if(this===localStorage&&typeof window.tdmQueueRemoteSave==="function")window.tdmQueueRemoteSave(String(key),String(value));
+ };
+ async function hydrate(){
+  try{
+   remotePayload=await readRemote();
+   const changed=Object.keys(remotePayload).some(k=>localStorage.getItem(k)!==remotePayload[k]);
+   Object.entries(remotePayload).forEach(([k,v])=>originalSet.call(localStorage,k,String(v)));
+   ready=true;
+   if(changed&&!sessionStorage.getItem("tdm_shared_hydrated")){
+    sessionStorage.setItem("tdm_shared_hydrated","1");location.reload();return;
+   }
+   sessionStorage.removeItem("tdm_shared_hydrated");
+   say("Resultados compartidos cargados. Todos los visitantes ven la última versión publicada.");
+  }catch(error){console.error(error);ready=true;say("No se pudo conectar con la base de datos. Se mantienen los datos locales.");}
+ }
+ toggle.onclick=()=>box.classList.toggle("hidden");
+ login.onclick=async()=>{
+  if(!email.value.trim()||!password.value){say("Introduce el correo y la contraseña del administrador.");return}
+  login.disabled=true;say("Iniciando sesión…");
+  try{
+   const response=await fetch(AUTH,{method:"POST",headers:headers(),body:JSON.stringify({email:email.value.trim(),password:password.value})});
+   const data=await response.json();if(!response.ok)throw new Error(data.msg||data.message||"Credenciales no válidas");
+   accessToken=data.access_token;sessionStorage.setItem("tdm_admin_access_token",accessToken);
+   logout.classList.remove("hidden");password.value="";say("Sesión de administrador iniciada. Ya puedes guardar resultados para todos.");
+  }catch(error){say("No se pudo iniciar sesión: "+error.message)}finally{login.disabled=false}
+ };
+ logout.onclick=()=>{accessToken="";sessionStorage.removeItem("tdm_admin_access_token");logout.classList.add("hidden");say("Sesión cerrada. La web seguirá mostrando los resultados compartidos.")};
+ if(accessToken)logout.classList.remove("hidden");
+ hydrate();
 })();
 </script>
 </body></html>
